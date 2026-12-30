@@ -1,0 +1,1506 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array,longtable}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\RR}{\mathbb{R}}
+
+\title{\bfseries Thermal states of string-net models\\ and the Ising model}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{26 December 2026}
+
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Thermal states of string-net models and the Ising model},pdfauthor={Yitzchak Shmalo}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine all thermal equilibrium states of the Levin--Wen string-net model of a finite group on the square
+lattice, possibly twisted by a $3$-cocycle, with the edge terms added with real weight $K$. At every temperature
+they correspond one to one to the Gibbs states of a two-dimensional Ising model with explicit coupling and field.
+For a nontrivial group of order $n$ there are first-order transitions exactly for $-\tfrac12<K<K_*(n)$, along a line
+ending at an Ising critical point, and $K_*(n)>0$ exactly when $n\ge6$. Extremal states can be prepared by
+sampling the Ising model and running a quantum circuit of depth $O(\sqrt{\ln\ell})$ on squares of side $\ell$.
+Independent random plaquette strengths with a density leave, at any given temperature, almost surely one equilibrium
+state. For unitary fusion categories with commutative fusion ring, plaquette terms alone have a first-order
+transition when $(\sum_ad_a)^2\ge5300\sum_ad_a^2$, where $d_a$ are the dimensions of the simple objects.
+\end{abstract}
+
+\noindent\emph{Keywords:} string-net models, Levin--Wen model, KMS states, phase transitions, Ising model,
+reflection positivity, fusion categories, commuting projector Hamiltonians.\quad \emph{MSC 2020:} 82B20, 82B10, 46L60, 81R50.
+
+\section{Introduction}\label{sec:intro}
+
+The string-net models of Levin and Wen \cite{LW05} are exactly solvable lattice models of two-dimensional
+topological order: their Hamiltonians are sums of commuting projections and their ground states are condensates of
+string nets. When the input is a finite group $G$, with the associativity possibly twisted by a $3$-cocycle
+$\varphi$, they are lattice forms of the Dijkgraaf--Witten gauge theories \cite{DW90,HWW13}. We prove that on the
+infinite square lattice their equilibrium states at positive temperature, the states satisfying the
+Kubo--Martin--Schwinger (KMS) condition, are those of a two-dimensional Ising model.
+
+We use the form of the model which serves for its operator algebraic study \cite{BK25,JNPW23}. Every edge $e$
+carries two labels in $G$, one attached to each of its end points, and a projection $A_e$ asks them to agree. The
+plaquette projection $B_p$ vanishes unless the labels agree on the four edges of $p$, so that $B_p\le A_e$ for these
+edges. Bols and Kj{\ae}r take the plaquette terms alone as the Hamiltonian \cite[Section~2.2]{BK25}; Jones,
+Naaijkens, Penneys and Wallick add the edge terms with the same weight \cite[Section~5.2]{JNPW23}. Both are members
+of the family
+\begin{equation}\label{eq:H}
+H_K=\sum_{p}(\one-B_p)+K\sum_{e}(\one-A_e),\qquad K\in\RR,
+\end{equation}
+in which a negative $K$ rewards the breaking of edges. For $K>-\tfrac12$ all members have the same ground states:
+$H_K=\sum_pH_p$ with $H_p=\one-B_p+\tfrac K2\sum_{e\subset p}(\one-A_e)$, and $H_p\ge0$ vanishes exactly on the range of
+$B_p$. For $K<-\tfrac12$ the string nets are no longer ground states. At positive temperature the equilibrium states
+depend on $K$.
+
+\phantomsection\label{n:5}Put $n=|G|\ge2$, let $\beta>0$ be the inverse temperature, and let
+\begin{equation}\label{eq:qJh}
+q=1+(n-1)e^{-\beta K},\qquad J=\tfrac14\ln q,\qquad h=\tfrac12\ln\frac{e^\beta-1}{nq^2}.
+\end{equation}
+Consider the Ising model whose spins $\sigma_p=\pm1$ sit on the plaquettes, with formal energy
+$-J\sum_{p\sim p'}\sigma_p\sigma_{p'}-h\sum_p\sigma_p$ at inverse temperature one, where $p\sim p'$ means that the
+two plaquettes share an edge. For a set $T$ of plaquettes, \cref{sec:counting} defines a state $\tau_T$ of the
+lattice system in which the terms $B_p$, $p\in T$, are satisfied and the remaining freedom is filled at random, an
+edge outside $T$ being given the weight $e^{-\beta K}$ when its two labels differ.
+
+\begin{theorem}\label{thm:main}
+Let $\beta>0$ and $K\in\RR$. \phantomsection\label{n:6}For a Gibbs measure $\nu$ of the Ising model with coupling $J$ and field $h$ let
+$\omega_\nu=\int\tau_T\,d\nu(T)$, where $T=\{p:\sigma_p=1\}$. The map $\nu\mapsto\omega_\nu$ is an affine bijection
+from these Gibbs measures onto the $\beta$-KMS states of $H_K$. \phantomsection\label{n:7}For every finite set $Q$ of plaquettes,
+\begin{equation}\label{eq:corr}
+\omega_\nu\Bigl(\prod_{p\in Q}B_p\Bigr)=\Bigl(\frac{e^\beta}{e^\beta-1}\Bigr)^{|Q|}\,
+\nu\bigl(\sigma_p=1\text{ for all }p\in Q\bigr).
+\end{equation}
+\end{theorem}
+
+\phantomsection\label{n:8}With plaquette terms alone, $K=0$, one has $q=n$: the coupling is $\tfrac14\ln n$ at every temperature, and the
+temperature enters the field only. The $3$-cocycle does not enter the formulas. Since the Gibbs states of the two-dimensional Ising model are known,
+\cref{thm:main} gives the phase diagram. Let
+\[
+K_*(n)=\frac{\ln\frac{n-1}{2+2\sqrt2}}{\ln\bigl(1+(3+2\sqrt2)^2n\bigr)}.
+\]
+
+\begin{theorem}\label{thm:phase}
+\textup{(a)} There is more than one $\beta$-KMS state exactly when $q>3+2\sqrt2$ and $e^\beta=1+nq^2$. The
+$\beta$-KMS states are then the convex combinations of two states $\omega_+,\omega_-$, and with
+\phantomsection\label{n:9}$m=\bigl(1-16q^2(q-1)^{-4}\bigr)^{1/8}$,
+\[
+\omega_+(B_p)-\omega_-(B_p)=\Bigl(1+\frac1{nq^2}\Bigr)m,\qquad
+\omega_+(A_e)-\omega_-(A_e)=\Bigl(1-\frac1q\Bigr)m.
+\]
+\textup{(b)} For a given $K$ this happens for some $\beta$ exactly when $-\tfrac12<K<K_*(n)$, and then for exactly one
+$\beta$. For every $n\ge2$ one has $-\tfrac12<K_*(n)<1$, and $K_*(n)>0$ exactly when $n\ge6$. So it never happens when
+$K\ge1$, and for $K=0$ it happens exactly when $n\ge6$, at $\beta=\ln(1+n^3)$.
+\end{theorem}
+
+Since $K_*(n)<1$ for every $n$, the Hamiltonian with equal weights \cite{JNPW23} has a unique equilibrium state for
+every finite group at every temperature, while the Hamiltonian with plaquette terms alone \cite{BK25} has a
+first-order transition for every group of order at least six (\cref{fig:phase}). The two have the same ground states.
+For groups of order at most five the lines lie in $K<0$. For the group of order two, whose ground states are those of
+the toric code, or of the double semion model when $\varphi$ is nontrivial, each half-edge is a qubit and the line ends
+at $K_*(2)\approx-0.37$. At the end point $K=K_*(n)$ of a line the state is unique and the plaquette correlations are
+the spin correlations of the critical Ising model, so they decay like the power $-1/4$ of the distance.
+
+The lines of \cref{thm:phase} need every plaquette term to have the same strength. If the strengths are independent
+random numbers with a density, then at any given temperature almost every choice of them has exactly one
+equilibrium state (\cref{cor:disorder}), however narrow the density is. This is the rounding of first-order transitions by
+disorder in two dimensions \cite{AW90,AGL12}, here for all equilibrium states of a model with anyons.
+
+The correspondence is also a recipe. Every extremal equilibrium state, on the transition line included, is prepared on
+a square of side $\ell$ with error $\varepsilon$ by classical sampling followed by a local quantum circuit of depth
+$O\bigl(\sqrt{\ln(\ell/\varepsilon)}\bigr)$ (\cref{cor:prepare}).
+
+For a unitary fusion category $\mathcal C$ which is not a group we have no map to the Ising model, but the
+transition survives when the dimensions are spread over many simple objects.
+
+\begin{theorem}\label{thm:fusion}
+\phantomsection\label{n:34}Let $\mathcal C$ be a unitary fusion category whose fusion ring is commutative, let $d_a$ be the dimensions of its
+simple objects, and suppose that $q_0=(\sum_ad_a)^2/\sum_ad_a^2\ge5300$. Then at some $\beta_*>0$ the Hamiltonian
+$H=\sum_p(\one-B_p)$ of the Levin--Wen model of $\mathcal C$ has two translation invariant $\beta_*$-KMS states
+$\omega_-,\omega_+$ with
+\[
+\omega_-(B_p)\le\frac{0.07\,e^{\beta_*}}{e^{\beta_*}-1},\qquad\omega_+(B_p)\ge\frac{0.93\,e^{\beta_*}}{e^{\beta_*}-1},
+\]
+and the free energy is not differentiable at $\beta_*$.
+\end{theorem}
+
+For $\mathcal C=\mathrm{Vec}_G$ one has $q_0=n$. The condition holds for $SU(2)_k$ when $k\ge6537$, for the
+representations of the symmetric group $S_n$ when $n\ge39$, and, since $q_0$ is multiplicative, for sufficiently many
+copies of any category with more than one simple object. The constant $5300$ is what the proof gives, not a
+threshold.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=12cm,y=22cm]
+  \draw[->] (-0.5,0)--(0.47,0) node[right] {$K$};
+  \draw[->] (-0.5,0)--(-0.5,0.27) node[above] {$1/\beta$};
+  \draw[dotted] (0,0)--(0,0.255) node[above] {\small$K=0$};
+  \foreach \k in {-0.5,-0.25,0,0.25}{\draw (\k,0)--(\k,-0.003) node[below] {\small$\k$};}
+  \foreach \t in {0.05,0.1,0.15,0.2}{\draw (-0.5,\t)--(-0.504,\t) node[left] {\small$\t$};}
+  \draw[thick] plot coordinates {(-0.3719,0.2362) (-0.3741,0.2341) (-0.3819,0.2262) (-0.3964,0.2104) (-0.4138,0.1892) (-0.4308,0.1652)
+    (-0.4441,0.1430) (-0.4575,0.1161) (-0.4682,0.0902) (-0.4766,0.0675) (-0.4837,0.0471) (-0.4891,0.0314)
+    (-0.4950,0.0146) (-0.5000,0.0000)};
+  \fill (-0.3719,0.2362) circle (2pt); \node[above right] at (-0.3719,0.2362) {\small$n=2$};
+  \draw[thick] plot coordinates {(-0.1902,0.2158) (-0.1937,0.2140) (-0.2064,0.2073) (-0.2309,0.1940) (-0.2626,0.1758) (-0.2965,0.1548)
+    (-0.3261,0.1352) (-0.3601,0.1109) (-0.3914,0.0870) (-0.4184,0.0657) (-0.4426,0.0462) (-0.4615,0.0310)
+    (-0.4820,0.0145) (-0.5000,0.0000)};
+  \fill (-0.1902,0.2158) circle (2pt); \node[above right] at (-0.1902,0.2158) {\small$3$};
+  \draw[thick] plot coordinates {(0.0066,0.1879) (0.0021,0.1865) (-0.0143,0.1814) (-0.0469,0.1711) (-0.0905,0.1567) (-0.1396,0.1398)
+    (-0.1849,0.1236) (-0.2400,0.1030) (-0.2939,0.0821) (-0.3426,0.0628) (-0.3879,0.0447) (-0.4240,0.0304)
+    (-0.4641,0.0143) (-0.5000,0.0000)};
+  \fill (0.0066,0.1879) circle (2pt); \node[above right] at (0.0066,0.1879) {\small$6$};
+  \draw[thick] plot coordinates {(0.2328,0.1491) (0.2279,0.1483) (0.2099,0.1450) (0.1732,0.1383) (0.1221,0.1288) (0.0618,0.1171) (0.0032,0.1055)
+    (-0.0726,0.0901) (-0.1515,0.0737) (-0.2270,0.0578) (-0.3010,0.0421) (-0.3624,0.0291) (-0.4336,0.0140)
+    (-0.5000,0.0000)};
+  \fill (0.2328,0.1491) circle (2pt); \node[above right] at (0.2328,0.1491) {\small$24$};
+  \draw[thick] plot coordinates {(0.4097,0.1156) (0.4051,0.1151) (0.3879,0.1131) (0.3526,0.1090) (0.3018,0.1030) (0.2395,0.0954) (0.1762,0.0875)
+    (0.0903,0.0767) (-0.0047,0.0644) (-0.1011,0.0519) (-0.2010,0.0389) (-0.2883,0.0276) (-0.3950,0.0137)
+    (-0.5000,0.0000)};
+  \fill (0.4097,0.1156) circle (2pt); \node[above right] at (0.4097,0.1156) {\small$168$};
+\end{tikzpicture}
+\caption{The lines of first-order transitions in the plane of the edge weight $K$ and the temperature $1/\beta$, for
+groups of order $n$. Every line starts at the point $K=-\tfrac12$ of zero temperature and ends at an Ising critical
+point (dot). Off the lines there is one equilibrium state.}\label{fig:phase}
+\end{figure}
+
+\paragraph{What was known.}
+Bols and Kj{\ae}r classified the anyon sectors of these models on the infinite lattice \cite{BK25,Kja26}. At
+positive temperature, Hastings showed that a two-dimensional model of commuting projections has no topological
+order, in the sense that its thermal states can be prepared by local quantum circuits \cite{Has11}. The transitions
+found here do not contradict this: short circuits prepare both coexisting states (\cref{cor:prepare}), so neither is topologically ordered, and what
+distinguishes them is the density of satisfied plaquettes. Partition functions on closed surfaces are explicit. Burnell and Simon
+\cite{BS11} and Vidal \cite{Vid22} computed them for string-net models. Their thermodynamics was studied further in
+\cite{RFSV24}, and for an extension with all anyons in \cite{SRF25}. The quantum double models were treated in
+\cite{RDSV26}. No phase transition at positive temperature appears there. In the string-net models of these works
+each edge carries one label, which corresponds to edges that are never broken, $K=\infty$. In that limit $q=1$,
+the coupling $J$ vanishes and the plaquettes are independent, in agreement with \cref{thm:main}. In infinite volume
+the toric code has one KMS state at every temperature \cite{AFH07}, and so do the abelian quantum double models of
+Kitaev \cite{Kit03}, by the recent work of Polo Ojito and Prodan \cite{PP26}; their Davies generators, moreover, have a
+spectral gap which does not vanish in the thermodynamic limit \cite{LPP23}. \Cref{thm:phase} shows that
+commuting models with these anyons can have two, once the two ends of an edge have their own labels and the penalty
+for breaking an edge is small or negative. In classical lattice models with many states, first-order transitions have
+been proved by reflection positivity since Koteck\'y and Shlosman \cite{KS82}; see \cite{Bis09}.
+
+\paragraph{The proof.}
+Expanding $e^{-\beta H_K}$ in the projections gives a classical gas of sets $T$ of plaquettes whose terms are
+imposed. The new input is that the loops of the plaquettes in $T$ act freely, also for nonabelian $G$ and with a
+twist, so that the weight of $T$ is a count of labellings: if $B_T$ is the product of the $B_p$, $p\in T$, and $W$
+the product of the factors of the edge terms, then on a finite square
+\[
+\Tr(B_TW)=\text{const}\cdot n^{-|T|}\,q^{-4|T|+b(T)},
+\]
+where $b(T)$ counts the adjacent pairs in $T$. This is the weight of an Ising model (\cref{sec:counting}). For the converse direction one takes a KMS state on a large square.
+It is a mixture of Gibbs states of the sectors which the exterior can distinguish on the boundary: which boundary
+edges are broken, and which charge is seen along the boundary. The charge is forgotten in the limit: remembering it
+requires every edge of an annulus to be constrained, which has a probability exponentially small in its area, while
+the loss is only exponential in the length of the boundary. The broken edges are remembered and become the boundary
+condition of the Ising model (\cref{sec:kms}). \Cref{sec:phase} contains the proof of \cref{thm:phase} and the free
+energy, \cref{sec:prepare} the preparation of the states, \cref{sec:measure} the numbers for the smallest nonabelian
+group, \cref{sec:fusion} the proof of \cref{thm:fusion}, and \cref{sec:open} open problems. The symbols are listed in the
+\hyperref[sec:notation]{table of notation} at the end.
+
+For \cref{thm:fusion} the plaquette sets carry weights which depend on their topology, through a sum over the
+characters of the fusion ring. Keeping the character as a variable at each vertex gives a classical model with
+nonnegative local weights which is reflection positive, and in it every one of the fourteen ways in which the four
+plaquettes at a vertex can disagree costs at least a factor of order $q_0^{-1/2}$, however many simple objects
+there are.
+
+\section{The model}\label{sec:model}
+
+\phantomsection\label{n:4}Let $G$ be a finite group with $n$ elements and $\varphi$ a $3$-cocycle on $G$ with values in the circle. \phantomsection\label{n:1}Orient the
+horizontal edges of $\ZZ^2$ to the right and the vertical edges upwards. A \emph{half-edge} is a pair made of a
+vertex and an edge at it. The space of a vertex has the orthonormal basis $|a,b,c,d\rangle$, $a,b,c,d\in G$ with
+$ab=cd$, where $a,b,c,d$ are the labels of the half-edges to the left, below, above and to the right of the vertex
+(\cref{fig:model}). \phantomsection\label{n:3}A \emph{labelling} of a set of vertices gives a label to each of their half-edges so that the
+rule $ab=cd$ holds at every vertex; labellings are a basis of the space of the set. We call an edge \emph{closed} in
+a labelling if its two half-edges have the same label and \emph{broken} otherwise. \phantomsection\label{n:10}$A_e$ is the projection onto the
+labellings in which $e$ is closed, and $A_F=\prod_{e\in F}A_e$ for a set $F$ of edges.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (-0.9,0)--(0.9,0) (0,-0.9)--(0,0.9);
+  \fill (0,0) circle (2.2pt);
+  \node[left] at (-0.9,0) {$a$}; \node[below] at (0,-0.9) {$b$}; \node[above] at (0,0.9) {$c$}; \node[right] at (0.9,0) {$d$};
+  \node at (0,-1.7) {a vertex: $ab=cd$};
+  \begin{scope}[xshift=4cm,yshift=-0.7cm]
+    \draw[thick] (0,0) rectangle (1.4,1.4);
+    \foreach \p in {(0,0),(1.4,0),(0,1.4),(1.4,1.4)}{\fill \p circle (2.2pt);}
+    \draw[blue!70!black,thick,->] (1.12,0.7) arc (0:330:0.42);
+    \node[blue!70!black] at (0.7,0.7) {$g$};
+    \node at (0.7,-1.0) {a plaquette and the loop $U_p^g$};
+  \end{scope}
+  \begin{scope}[xshift=9.4cm]
+    \draw[thick] (-0.9,0)--(-0.12,0) (0.12,0)--(0.9,0);
+    \fill (-0.9,0) circle (2.2pt) (0.9,0) circle (2.2pt);
+    \node[above] at (-0.4,0) {$x$}; \node[above] at (0.4,0) {$y$};
+    \node at (0,-1.7) {an edge: closed if $x=y$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The degrees of freedom. A vertex carries four labels obeying one rule, and each edge gets a label from both
+of its end points.}\label{fig:model}
+\end{figure}
+
+\leavevmode\phantomsection\label{n:11}For a plaquette $p$ and $g\in G$ let $U_p^g$ be the operator which inserts a loop labelled $g$ into $p$ and resolves
+it into the four edges of $p$; it is defined on the range of $A_p=\prod_{e\subset p}A_e$
+\cite{LW05}, \cite[Section~4]{BK25}. It has two properties, which are all that we use.
+\begin{itemize}
+\item[(P1)] $U_p^g$ sends a labelling to a phase times the labelling in which both labels $x$ of every edge of $p$
+are replaced by $gx$ if $p$ lies to the left of the edge and by $xg^{-1}$ if it lies to the right. The phase depends
+on $\varphi$ and on the labels at the four corners of $p$, and equals one for $\varphi=1$.
+\item[(P2)] $U_p^1=\one$, $U_p^gU_p^{g'}=U_p^{gg'}$ and $(U_p^g)^*=U_p^{g^{-1}}$, and the operators of different
+plaquettes commute. These are the fusion and the isotopy of loops in the skein theory of $G$.
+\end{itemize}
+\phantomsection\label{n:12}The plaquette projection is $B_p=n^{-1}\sum_{g\in G}U_p^g$ on the range of $A_p$ and zero on its complement. All
+$A_e$ and $B_p$ commute \cite[Lemma~4.5]{BK25}. \phantomsection\label{n:41}Let $\cA$ be the algebra of quasi-local observables and
+$\alpha_t$ the dynamics generated by \eqref{eq:H}; \phantomsection\label{n:2}for a local observable $y$ one has
+$\alpha_t(y)=e^{itH}ye^{-itH}$, where $H$ collects the finitely many terms which do not commute with $y$. A state
+\phantomsection\label{n:13}$\omega$ is a $\beta$-KMS state if $\omega(x\,\alpha_{i\beta}(y))=\omega(yx)$ for all local $x,y$
+\cite[Section~5.3]{BR97}.
+
+\section{Counting}\label{sec:counting}
+
+\phantomsection\label{n:14}Let $L$ be the set of plaquettes of a square of side $\ell$, with $\ell$ even, $V$ its $(\ell+1)^2$ vertices, $E$ the
+$2\ell(\ell+1)$ edges with both ends in $V$, and $Z\subset E$ the $4\ell$ edges of its boundary. \phantomsection\label{n:42}For a set $X$ of
+vertices let $E(X)$ be the set of edges with both ends in $X$, \phantomsection\label{n:15}and for a set $T$ of plaquettes let $E(T)$ be the set
+of edges of its plaquettes. A \emph{centred square} is a set of vertices of $V$ at distance at most $s$, in the
+maximum norm, from the centre of $V$, or the empty set.
+
+\begin{lemma}\label{lem:count}
+Let $S$ be a centred square, $M\subset E\setminus E(S)$ and $c_S$ a labelling of $S$. The number of labellings of
+$V$ which extend $c_S$ and in which every edge of $M$ is closed is $n^{3|V\setminus S|-|M|}$. In particular the
+number of labellings of $V$ with the edges of $M$ closed is $n^{3|V|-|M|}$ for every $M\subset E$.
+\end{lemma}
+
+\begin{proof}
+Take the vertices of $V\setminus S$ in an order of non-decreasing distance from the centre (\cref{fig:order}). A vertex $v$ has a
+half-edge which leads to a vertex farther from the centre or leaves $V$; nothing chosen before $v$ constrains it.
+\phantomsection\label{n:43}Let $k_v$ be the number of edges of $M$ joining $v$ to $S$ or to an earlier vertex. The labels of $v$ on these
+edges are determined. Choose the labels of its other half-edges freely except for the one singled out, and solve
+$ab=cd$ for that one. This gives $n^{3-k_v}$ choices, and $\sum_vk_v=|M|$. The second claim is the case
+$S=\emptyset$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \fill[blue!18] (1.75,1.75) rectangle (2.25,2.25);
+  \draw[gray!60] (0,0) grid (4,4);
+  \foreach \i in {0,...,4} {\draw[gray!60] (\i,0) -- (\i,-0.45) (\i,4) -- (\i,4.45) (0,\i) -- (-0.45,\i) (4,\i) -- (4.45,\i);}
+  \foreach \x/\y/\u/\v in {1/1/-1/0, 2/1/0/-1, 3/1/1/0, 1/2/-1/0, 3/2/1/0, 1/3/-1/0, 2/3/0/1, 3/3/1/0,
+      0/0/-1/0, 1/0/0/-1, 2/0/0/-1, 3/0/0/-1, 4/0/1/0, 0/1/-1/0, 4/1/1/0, 0/2/-1/0, 4/2/1/0, 0/3/-1/0, 4/3/1/0,
+      0/4/-1/0, 1/4/0/1, 2/4/0/1, 3/4/0/1, 4/4/1/0} {
+    \draw[->,very thick,red!75!black] (\x,\y) -- ++(0.42*\u,0.42*\v);}
+  \foreach \x/\y in {1/1,2/1,3/1,1/2,3/2,1/3,2/3,3/3} {\node[circle,draw,fill=white,inner sep=1pt] at (\x,\y) {\scriptsize $1$};}
+  \foreach \x/\y in {0/0,1/0,2/0,3/0,4/0,0/1,4/1,0/2,4/2,0/3,4/3,0/4,1/4,2/4,3/4,4/4} {
+    \node[circle,draw,fill=white,inner sep=1pt] at (\x,\y) {\scriptsize $2$};}
+  \fill (2,2) circle (3pt);
+\end{tikzpicture}
+\caption{The proof of \cref{lem:count} when $S$ is the centre vertex: the other vertices are taken ring by ring,
+in the order of the numbers. Each has a half-edge (red) which leads to a later ring or leaves $V$, so the rule at
+the vertex can be solved for its label whatever was chosen before.}\label{fig:order}
+\end{figure}
+
+Thus, if all labellings of $V$ are equally likely, the edges are closed independently with probability $1/n$.
+The edge terms break this symmetry, and the loop operators of the plaquettes preserve it (\cref{fig:term}).
+
+\leavevmode\phantomsection\label{n:16}For a set $T\subset L$ and $g\in G^T$ put $U^g=\prod_{p\in T}U_p^{g_p}$, defined on labellings with the edges of
+$E(T)$ closed, \phantomsection\label{n:44}and set $g_p=1$ for the plaquettes not in $T$.
+
+\begin{lemma}\label{lem:free}
+Let $c$ be a labelling closed on $E(T)$, and $X$ a set of vertices. Suppose that $U^g|c\rangle$ is a multiple of a
+labelling which agrees with $c$ at every vertex outside $X$. Then $g_p=1$ for every plaquette $p$ which is joined to
+the exterior of $L$ by a chain of plaquettes, consecutive ones sharing an edge with no end in $X$. In particular
+$U^g$ fixes no labelling up to a phase unless $g=1$.
+\end{lemma}
+
+\begin{proof}
+Let $e$ be an edge with no end in $X$, between plaquettes $p$ and $p'$, and $y$ one of its labels. By (P1) the new
+label is $g_pyg_{p'}^{-1}$ or $g_{p'}yg_p^{-1}$, and it equals $y$. Hence $g_p=1$ exactly when $g_{p'}=1$. The
+plaquettes outside $L$ have $g=1$ (\cref{fig:chain}). For $X=\emptyset$ every plaquette is joined to the exterior.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \foreach \x in {0,1,2,3} {\fill[blue!18] (\x,3) rectangle (\x+1,4);}
+  \draw[gray!60] (0,0) grid (7,7);
+  \draw[very thick] (0,0) rectangle (7,7);
+  \foreach \x/\y in {2/2,3/2,4/2,5/2,5/3,5/4,5/5,4/5,3/5,2/5} {\fill[red!75!black] (\x,\y) circle (3.2pt);}
+  \node at (3.5,3.5) {$p$};
+  \draw[->,thick,blue!70!black] (3.2,3.5) -- (-0.7,3.5);
+  \node[right,red!75!black] at (7.5,4.5) {the vertices of $X$};
+  \node[left] at (-0.8,3.5) {$g=1$};
+\end{tikzpicture}
+\caption{\cref{lem:free}: the vertices of $X$ surround the plaquette $p$ except for a gap. Through the gap $p$ is
+still joined to the exterior by plaquettes (shaded) whose common edges have no end in $X$, so $g_p=1$.}\label{fig:chain}
+\end{figure}
+
+\phantomsection\label{n:17}Let $B_T=\prod_{p\in T}B_p$. By (P2), on the labellings closed on $E(T)$ one has $B_T=n^{-|T|}\sum_{g\in G^T}U^g$,
+and $B_T=0$ on the others. Let $W=\prod_{e\in E}e^{-\beta K(\one-A_e)}$, and let $b(T)$ be the number of pairs of
+plaquettes of $T$ which share an edge, so that $|E(T)|=4|T|-b(T)$.
+
+\begin{lemma}\label{lem:weight}
+For every $T\subset L$,
+$\displaystyle\Tr(B_TW)=n^{3|V|-|E|}\,q^{|E|}\;n^{-|T|}\,q^{-|E(T)|}$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:free} only $g=1$ contributes to the trace, so $\Tr(B_TW)=n^{-|T|}\sum_cW(c)$, the sum over the
+labellings closed on $E(T)$. Write the factor of an edge $e\notin E(T)$ as
+$e^{-\beta K}+(1-e^{-\beta K})[e\text{ closed}]$, expand, and apply \cref{lem:count} to each term. The result is
+$n^{3|V|-|E(T)|}\bigl(e^{-\beta K}+(1-e^{-\beta K})/n\bigr)^{|E|-|E(T)|}=n^{3|V|-|E(T)|}(q/n)^{|E|-|E(T)|}$.
+\end{proof}
+
+\phantomsection\label{n:18}Let $H_V=\sum_{p\in L}(\one-B_p)+K\sum_{e\in E}(\one-A_e)$. Since $B_p$ is a projection,
+$e^{-\beta(\one-B_p)}=e^{-\beta}\bigl(\one+(e^\beta-1)B_p\bigr)$, so
+$e^{-\beta H_V}=e^{-\beta|L|}\sum_{T\subset L}(e^\beta-1)^{|T|}B_TW$. With
+\phantomsection\label{n:19}$\lambda=(e^\beta-1)/(nq^4)$, \cref{lem:weight} gives
+\begin{equation}\label{eq:Z}
+\Tr e^{-\beta H_V}=e^{-\beta|L|}\,n^{3|V|-|E|}q^{|E|}\sum_{T\subset L}\lambda^{|T|}q^{b(T)}.
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \foreach \x/\y in {0/0,1/0,1/1,3/2,3/3,2/3,4/0}{\fill[blue!18] (\x,\y) rectangle (\x+1,\y+1);}
+  \draw[gray!60] (0,0) grid (5,4);
+  \foreach \x/\y in {0/3,1/3,2/1}{
+    \draw[white,line width=3pt] (\x,\y)--(\x+1,\y);
+    \draw[red,very thick] (\x,\y)--(\x+0.36,\y) (\x+0.64,\y)--(\x+1,\y);
+    \fill[red] (\x+0.36,\y) circle (1.4pt) (\x+0.64,\y) circle (1.4pt);}
+  \foreach \x/\y in {3/0,4/1,0/1,1/2}{
+    \draw[white,line width=3pt] (\x,\y)--(\x,\y+1);
+    \draw[red,very thick] (\x,\y)--(\x,\y+0.36) (\x,\y+0.64)--(\x,\y+1);
+    \fill[red] (\x,\y+0.36) circle (1.4pt) (\x,\y+0.64) circle (1.4pt);}
+  \foreach \x/\y in {0/0,1/0,1/1,3/2,3/3,2/3,4/0}{\node at (\x+0.5,\y+0.5) {\small$+$};}
+  \foreach \x/\y in {2/0,3/0,0/1,2/1,3/1,4/1,0/2,1/2,2/2,4/2,0/3,1/3,4/3}{\node at (\x+0.5,\y+0.5) {\small$-$};}
+\end{tikzpicture}
+\caption{A term of the expansion. The shaded plaquettes form $T$ and carry the Ising spin $+1$; their edges are
+closed. Every other edge is broken or closed at random, with relative weights $(n-1)e^{-\beta K}$ and $1$ (a broken
+edge is drawn with a gap). The set $T$ has weight $\lambda^{|T|}q^{b(T)}$ in \cref{eq:Z}, here with $|T|=7$ and
+$b(T)=4$.}\label{fig:term}
+\end{figure}
+
+\subsection*{The states \texorpdfstring{$\tau_T$}{tau T}}
+
+\phantomsection\label{n:20}Let $T$ be any set of plaquettes of $\ZZ^2$, $x$ a local observable, $S_0$ a square of vertices containing its
+support, and $S$ the square of the vertices at distance at most one from $S_0$ (\cref{fig:tau}). Let $T_0$ be the set of plaquettes
+of $T$ with a vertex in $S_0$; their vertices lie in $S$. Define
+\begin{equation}\label{eq:tau}
+\tau_T(x)=\frac{\sum_{g\in G^{T_0}}\sum_cw_T(c)\,\langle c|U^gx|c\rangle}{\sum_cw_T(c)},\qquad
+w_T(c)=\prod_{e\in E(S)\setminus E(T)}e^{-\beta K\,[e\text{ broken in }c]},
+\end{equation}
+where $c$ runs through the labellings of $S$ closed on $E(T)\cap E(S)$. It depends only on the plaquettes of $T$
+near $S_0$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \foreach \x/\y in {0/0,1/4,0/5,6/1,7/6,6/7,1/1} {\fill[blue!15] (\x,\y) rectangle (\x+1,\y+1);}
+  \foreach \x/\y in {2/3,3/2,4/5,5/3,5/4,3/4} {\fill[blue!45] (\x,\y) rectangle (\x+1,\y+1);}
+  \draw[gray!60] (0,0) grid (8,8);
+  \draw[very thick] (3,3) rectangle (5,5);
+  \draw[very thick,densely dashed] (2,2) rectangle (6,6);
+  \draw[fill=orange!50] (4,4) circle (0.55);
+  \node at (4,4) {$x$};
+  \node[right] at (8.4,4.5) {$S_0$: the thick square};
+  \node[right] at (8.4,3.5) {$S$: the dashed square};
+  \node[right,blue!70!black] at (8.4,2.5) {the dark plaquettes are $T_0$};
+\end{tikzpicture}
+\caption{The sets in the definition of $\tau_T$. The observable $x$ lives on $S_0$ and $T$ is shaded. The loop
+operators used are those of the plaquettes of $T$ with a vertex in $S_0$, whose vertices lie in $S$; the other
+plaquettes of $T$ enter only through the edges which they have in $S$.}\label{fig:tau}
+\end{figure}
+
+\phantomsection\label{n:21}For $\mu\subset Z$ let $A_\mu=\prod_{e\in Z\setminus\mu}A_e\prod_{e\in\mu}(\one-A_e)$, the projection onto the
+labellings in which the broken edges of the boundary are those of $\mu$. Let $a(T)=|E(T)\cap Z|$.
+
+\begin{lemma}\label{lem:tau}
+Let $\mu\subset Z$ and $T\subset L$ with $E(T)\cap\mu=\emptyset$, and let $S$ be a centred square with no vertex on
+the boundary of $V$. Then $\Tr(A_\mu B_TWx)=\tau_T(x)\Tr(A_\mu B_TW)$, and
+$\Tr(A_\mu B_TW)=c_\mu\,n^{-|T|}q^{-|E(T)|+a(T)}$ with $c_\mu$ independent of $T$. Consequently $\tau_T$ is a state.
+\end{lemma}
+
+\begin{proof}
+$\Tr(A_\mu B_TWx)=n^{-|T|}\sum_g\sum_cW(c)\,\langle c|U^gx|c\rangle$, where $c$ runs through the labellings closed on
+$E(T)$ in which the broken boundary edges are those of $\mu$. A nonzero term needs $U^{g}$ to move labels only at
+vertices of $S_0$, so by \cref{lem:free} $g_p=1$ for the plaquettes without a vertex in $S_0$. Then
+$\langle c|U^gx|c\rangle$ depends on the restriction $c_S$ of $c$ to $S$ only. Split $W$ into the factors of the edges in
+$E(S)$, which give $w_T(c_S)$, and the others. The sum of the latter over the extensions of $c_S$ with the required
+broken boundary edges does not depend on $c_S$: expanding the factors of the edges as in the proof of
+\cref{lem:weight}, and writing $[e\text{ broken}]=1-[e\text{ closed}]$ for $e\in\mu$, turns it into a combination of
+numbers of extensions with a set of edges outside $E(S)$ closed, and these are independent of $c_S$ by
+\cref{lem:count}. Taking $x=\one$ identifies the constant and gives \eqref{eq:tau}. For the second formula there is
+no observable, and the same expansion with \cref{lem:count} gives a constant times
+$n^{-|T|}n^{-|E(T)\cup(Z\setminus\mu)|}(q/n)^{|E\setminus(Z\cup E(T))|}$, which is a constant times
+$n^{-|T|}q^{-|E(T)\setminus Z|}$. The state property follows because $A_\mu B_TW$ is positive.
+\end{proof}
+
+\begin{proposition}\label{prop:finite}
+\phantomsection\label{n:22}Let $G_\mu(x)=\Tr(A_\mu e^{-\beta H_V}x)/\Tr(A_\mu e^{-\beta H_V})$ and $x$ as in \cref{lem:tau}. Then
+$G_\mu(x)=\sum_T\pi_\mu(T)\,\tau_T(x)$, where $\pi_\mu$ is the probability on the sets $T\subset L$ with
+$E(T)\cap\mu=\emptyset$ proportional to $\lambda^{|T|}q^{b(T)+a(T)}$. In terms of $\sigma_p=1$ for $p\in T$ and
+$\sigma_p=-1$ otherwise, $\pi_\mu$ is the Ising model in $L$ with coupling $J$ and field $h$, in which the plaquettes
+with an edge in $\mu$ are fixed to $-1$ and the spins beyond the edges of $Z\setminus\mu$ are $+1$.
+\end{proposition}
+
+\begin{proof}
+$A_\mu e^{-\beta H_V}=e^{-\beta|L|}\sum_T(e^\beta-1)^{|T|}A_\mu B_TW$, and $A_\mu B_T=0$ if $E(T)$ meets $\mu$. Apply
+\cref{lem:tau}. \phantomsection\label{n:45}For the Ising form let $n_p=(1+\sigma_p)/2$. The exponent of $q$ is the sum of $n_pn_{p'}$ over the
+neighbouring pairs, a neighbour beyond an edge of $Z\setminus\mu$ counting as occupied, and
+$\ln q\,n_pn_{p'}=J(\sigma_p\sigma_{p'}+\sigma_p+\sigma_{p'}+1)$. Each plaquette not fixed has four such bonds, the
+bonds to fixed plaquettes being constant, so the field is $4J+\tfrac12\ln\lambda=h$.
+\end{proof}
+
+\section{The equilibrium states}\label{sec:kms}
+
+Let $\omega$ be a $\beta$-KMS state. We proceed in three steps: $\omega$ near the centre of $V$ is a mixture of Gibbs
+states of boundary sectors (\cref{lem:sectors}); in a term of the expansion in which one edge between the
+observable and the boundary is unconstrained, the sector matters only through its broken edges
+(\cref{lem:charge}); and terms without such an edge are negligible (\cref{lem:area}).
+
+\subsection*{Boundary sectors}
+
+For $\mu\subset Z$ nonempty, removing the edges of $\mu$ from the boundary cycle leaves $|\mu|$ \emph{arcs}, some of
+which may be single vertices; for $\mu=\emptyset$ there is the cycle itself (\cref{fig:sectors}). \phantomsection\label{n:23}Let $\cT_\mu$ be the algebra of
+operators on the vertices of the boundary, on the range of $A_\mu$, which is obtained by gluing diagrams on the
+outer side of the arcs; these are boundary algebras in the sense of \cite{JNPW23}. Let
+$\cB=\{x\in\cA_V:[x,A_e]=0\ (e\in Z),\ xA_\mu\text{ commutes with }\cT_\mu\text{ for all }\mu\}$, where $\cA_V$ is the
+algebra of the vertices in $V$. As in \cite[Lemma~4.5 and Section~4.4]{BK25}, the elements of $\cB$ commute with
+every term outside $L$ and $E$: a plaquette $s$ outside $L$ touching $V$ has $B_sA_\mu=0$ if it has an edge in
+$\mu$, and otherwise resolving its loop at the two edges of $s$ which leave $V$ writes $B_sA_\mu$ as a sum of products
+of elements of $\cT_\mu$ with operators outside $V$. An edge term of an edge leaving $V$ commutes with $x\in\cB$
+because $\cT_\mu$ contains the projections on the outgoing labels. So $H_V\in\cB$, and $\cB$ contains every
+observable supported away from the boundary of $V$. \phantomsection\label{n:24}The minimal central projections of $\cB$ are $z=A_\mu r$, where $r$ is a minimal
+central projection of $\cT_\mu$. They are as follows. For the tube actions at the boundary
+components and their commutation see \cite[Section~4.4]{BK25}. On the outer side of an arc the diagrams join any two
+sequences of outgoing labels with the same product, up to a phase, and no others. The annulus is the case of
+\cite{DPR90}.
+\begin{itemize}
+\item For $\mu\neq\emptyset$, \phantomsection\label{n:25}$r$ fixes for each arc $\alpha$ the product $w_\alpha$, taken in order along the arc
+and with inverses according to orientation, of the labels on the half-edges which leave $V$ at $\alpha$.
+\item For $\mu=\emptyset$, $\cT_\emptyset$ is the algebra of the diagrams in an annulus around $L$, and its centre
+is that of the twisted quantum double of $G$ \cite{DW90,DPR90}. \phantomsection\label{n:26}Let $h$ be the product of the outgoing labels
+around the boundary, from a fixed starting point, and let $P_h$ project on the labellings with this product. For
+$k$ in the centraliser $C_G(h)$ there is a diagram with a strand running once around the annulus, labelled $k$ at
+the starting point, which gives back the outgoing labels it receives; let $W_k$ be its operator on the range of
+$P_h$. It acts on the labellings of $V$ as the loop operators of the plaquettes next to $L$ from outside, each with
+a label $k_s$ conjugate to $k$; passing from a plaquette to the next one conjugates $k_s$ by the outgoing label
+between them, so that this label is not changed. For a conjugacy class $C$ and an irreducible projective
+representation, of dimension $d$, of $C_G(h)$, $h\in C$, the corresponding central projection is
+$r=\sum_{h\in C}\sum_{k\in C_G(h)}r_{h,k}P_hW_k$ with $r_{h,1}=d^2/|C_G(h)|$ and $W_1=\one$.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \begin{scope}
+    \draw[gray!50] (0,0) grid (4,4);
+    \draw[very thick] (0,0) rectangle (4,4);
+    \foreach \i in {0,...,4} {\draw[thick] (\i,4) -- (\i,4.4) (\i,0) -- (\i,-0.4) (0,\i) -- (-0.4,\i) (4,\i) -- (4.4,\i);}
+    \draw[white,line width=3pt] (1.3,4) -- (1.7,4) (4,1.3) -- (4,1.7) (0,2.3) -- (0,2.7);
+    \node at (3.3,4.85) {$w_1$}; \node at (2.4,-0.85) {$w_2$}; \node at (-0.95,3.4) {$w_3$};
+  \end{scope}
+  \begin{scope}[xshift=8cm]
+    \draw[gray!50] (0,0) grid (4,4);
+    \draw[very thick] (0,0) rectangle (4,4);
+    \foreach \i in {0,...,4} {\draw[thick] (\i,4) -- (\i,4.4) (\i,0) -- (\i,-0.4) (0,\i) -- (-0.4,\i) (4,\i) -- (4.4,\i);}
+    \draw[thick,blue,rounded corners=9pt] (-0.75,-0.75) rectangle (4.75,4.75);
+    \node[blue] at (5.1,2.5) {$k$};
+    \fill (0,4) circle (3pt); \node[fill=white,inner sep=1.5pt] at (2,2) {$L$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The boundary sectors. Left: three broken boundary edges leave three arcs, and a sector fixes the product
+$w_\alpha$ of the outgoing labels of each arc. Right: with no broken edge the sectors are built from the product $h$ of all outgoing labels, read from the marked vertex, and from the strands $k$ around the annulus: a sector is a conjugacy class of $h$ together with an irreducible projective representation of the centraliser.}\label{fig:sectors}
+\end{figure}
+
+\begin{lemma}\label{lem:sectors}
+For $x\in\cB$, $\omega(x)=\sum_z\omega(z)\,G_z(x)$ with
+$G_z(x)=\Tr(ze^{-\beta H_V}x)/\Tr(ze^{-\beta H_V})$.
+\end{lemma}
+
+\begin{proof}
+For $y\in\cB$ one has $\alpha_t(y)=e^{itH_V}ye^{-itH_V}$, so the restriction of $\omega$ to $\cB$ is a $\beta$-KMS state
+of the finite system $(\cB,H_V)$. On each factor $\cB z$ such a state is the Gibbs state \cite[Section~5.3]{BR97},
+and the trace of the matrix algebra $\cB z$ is proportional to $\Tr(z\,\cdot)$.
+\end{proof}
+
+\subsection*{The charge is forgotten}
+
+Fix a local observable $x$, squares $S_0$ and $S$ as above, centred in $V$, with $\ell$ large. We expand the factors of
+the edges so that no weight is negative. \phantomsection\label{n:27}If $K\ge0$ let $D_e=A_e$ and $\gamma=e^{\beta K}-1$, and if $K<0$ let
+$D_e=\one-A_e$ and $\gamma=e^{-\beta K}-1$. Then $e^{-\beta K(\one-A_e)}$ is a constant times $\one+\gamma D_e$. Since the
+factors of the boundary edges are constant on $A_\mu$, with $D_F=\prod_{e\in F}D_e$,
+\begin{equation}\label{eq:TF}
+ze^{-\beta H_V}=\text{const}\sum_{T,F}(e^\beta-1)^{|T|}\gamma^{|F|}\,zB_TD_F,
+\end{equation}
+where $T\subset L$, $F\subset E\setminus Z$, and the constant depends on $\mu$ only. The same identity holds with
+$A_\mu$ in place of $z$. \phantomsection\label{n:28}Call $(T,F)$ \emph{good} if some edge $e_*\in E\setminus Z$ with both ends outside $S$ and
+off the boundary of $V$ lies neither in $F$ nor in $E(T)$.
+
+\begin{lemma}\label{lem:charge}
+If $(T,F)$ is good, $E(T)\cap\mu=\emptyset$ and $z=A_\mu r\neq0$, then
+$\Tr(zB_TD_Fx)=\kappa_z\Tr(A_\mu B_TD_Fx)$, where $\kappa_z=n^{-|\mu|}$ for $\mu\neq\emptyset$ and
+$\kappa_z=(d/|C_G(h)|)^2$ for $\mu=\emptyset$.
+\end{lemma}
+
+\begin{proof}
+The free edge lets one change the charge of the boundary without touching anything near the observable
+(\cref{fig:path}), so the charges are equally distributed; the two kinds of sector then follow by summing over the
+charges.
+
+It is enough to treat $D_F=A_F$: for $K<0$ one has $D_F=\sum_{R\subset F}(-1)^{|R|}A_R$, every pair $(T,R)$ is good
+with the same edge, and both sides are linear. So let $D_F=A_F$.
+
+Let $M=E(T)\cup F\cup(Z\setminus\mu)$; the edge $e_*$ is not in $M$. We first show the following. \phantomsection\label{n:46}Let
+$M\subset M'\subset M\cup\mu$ and let $c_S$ be a labelling of $S$. Then among the extensions of $c_S$ to $V$ which
+are closed on $M'$, the products $w_\alpha$ of the arcs take every value in $G^{\text{arcs}}$ equally often. For this it
+is enough to change the product of one arc $\alpha$ arbitrarily while keeping the others, by a bijection of this set
+of extensions. Take a vertex $v$ of $\alpha$ and a simple path from $v$ to an end of $e_*$ through vertices outside
+$S$, not using $e_*$ (the path may run along $Z$, and every vertex of the boundary has a half-edge which leaves $V$), and stop it at the first vertex $u$ at which the next edge of the path, or $e_*$ at the end, is
+not in $M'$. The half-edge $\eta$ of that edge at $u$ is constrained only by the rule at $u$. Multiply its label by
+$s\in G$ and restore the vertex rules one after the other along the path from $u$ back to $v$, by changing the labels
+of the path edges, which are closed, and at $v$ the label of one half-edge which leaves $V$. Each step is solved
+uniquely, so this is a bijection, with inverse given by $s^{-1}$; and as $s$ runs through $G$ the new label at $v$, hence
+$w_\alpha$, runs once through $G$. No other $w_{\alpha'}$ and no label of $S$ changes.
+
+Now let $\mu\neq\emptyset$. Then $r$ is the indicator of $w_\alpha=w_\alpha^0$ for all $\alpha$, and
+$\Tr(zB_TA_Fx)=n^{-|T|}\sum_g\sum_c\langle c|U^gx|c\rangle$, over the labellings closed on $M$, broken on $\mu$, with these
+arc products. As in the proof of \cref{lem:tau} the terms depend on $c_S$ only. Writing
+$[e\text{ broken}]=1-[e\text{ closed}]$ for $e\in\mu$ and using the equal distribution just shown, the number of
+admissible extensions of $c_S$ is $n^{-|\mu|}$ times the number without the condition on the arc products. This is
+the claim.
+
+Let $\mu=\emptyset$. For $k\neq1$, $\Tr(P_hW_kB_TA_{F\cup Z}x)=0$: the operator $W_kU^g$ multiplies labels as in (P1)
+with $g_s=k_s$ on the plaquettes next to $L$ from outside, and a nonzero diagonal element requires it to change no
+label outside $S_0$. The two plaquettes of $e_*$ are not in $T$, so they carry $g=1$, and they are joined to such a
+plaquette $s$ by plaquettes sharing edges with no end in $S_0$; as in the proof of \cref{lem:free}, $k_s=1$, hence
+$k=1$. Hence
+$\Tr(zB_TA_Fx)=\sum_{h\in C}r_{h,1}\Tr(P_hB_TA_{F\cup Z}x)$. By the equal distribution, with the single arc $Z$,
+$\Tr(P_hB_TA_{F\cup Z}x)=n^{-1}\Tr(B_TA_{F\cup Z}x)$. Since $|C|/n=1/|C_G(h)|$, the sum is
+$(d/|C_G(h)|)^2\Tr(A_\emptyset B_TA_Fx)$, which is the claim.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \draw[gray!45] (0,0) grid (10,8);
+  \draw[very thick] (0,0) rectangle (10,8);
+  \foreach \x in {0,...,10}{\draw[thick] (\x,8)--(\x,8.45) (\x,0)--(\x,-0.45);}
+  \foreach \y in {0,...,8}{\draw[thick] (10,\y)--(10.45,\y) (0,\y)--(-0.45,\y);}
+  \fill[blue!18] (3.5,2.5) rectangle (6.5,5.5);
+  \node at (5,4) {$S$};
+  \draw[white,line width=3pt] (7,5)--(8,5);
+  \draw[red,very thick] (7,5)--(7.36,5) (7.64,5)--(8,5);
+  \fill[red] (7.36,5) circle (2.2pt) (7.64,5) circle (2.2pt);
+  \node[above] at (7.5,5.05) {$e_*$};
+  \draw[blue!70!black,very thick] (10,7)--(9,7)--(9,5)--(8,5);
+  \fill (10,7) circle (3.5pt) (8,5) circle (3.5pt);
+  \node[below right,inner sep=1.5pt] at (8,4.98) {$u$};
+  \draw[blue!70!black,very thick,->] (10,7)--(10.6,7) node[right] {$s$};
+  \node[above left] at (10,7) {$v$};
+\end{tikzpicture}
+\caption{The proof of \cref{lem:charge}. The observable lives inside $S$. The edge $e_*$ outside $S$ is free in the
+given term. To change the outgoing label at the boundary vertex $v$ by $s$, follow a path to an end of $e_*$,
+multiply the label there, and restore the vertex rules backwards along the path. Nothing in $S$ is touched, so the
+observable does not see which charge the boundary carries.}\label{fig:path}
+\end{figure}
+
+\begin{lemma}\label{lem:area}
+\leavevmode\phantomsection\label{n:29}Let $p_\mu$ be the probability on the pairs $(T,F)$ with weights proportional to
+\[
+(e^\beta-1)^{|T|}\gamma^{|F|}\,\Tr(A_\mu B_TD_F).
+\]
+There are $\delta>0$, depending on $\beta,K,n$, and $c>0$ such that the pair $(T,F)$ fails to be good with
+$p_\mu$-probability at most $(1-\delta)^{c\ell^2}$, for all $\mu$ and all large $\ell$.
+\end{lemma}
+
+\begin{proof}
+$\Tr(A_\mu B_TD_F)$ is $n^{-|T|}$ times the number of labellings closed on $E(T)\cup(Z\setminus\mu)$, broken on $\mu$,
+and with the edges of $F$ closed if $K\ge0$ and broken if $K<0$. Let $e\in E\setminus Z$ and $p,p'$ the plaquettes next to it. Removing $p$ or $p'$ from $T$, or $e$ from
+$F$, only removes constraints from this count. So adding one of these two plaquettes changes the weight by a factor
+at most $(e^\beta-1)/n$, and adding $e$ by a factor at most $\gamma$. Therefore, whatever the rest of $(T,F)$, the
+conditional probability that $p,p'\notin T$ and $e\notin F$ is at least
+$\delta=(1+(e^\beta-1)/n)^{-2}e^{-\beta|K|}$. There are at least $c\ell^2$ admissible edges $e$ whose pairs of
+plaquettes are disjoint (\cref{fig:dominoes}). Condition on them one at a time.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \fill[blue!18] (3.5,2.5) rectangle (6.5,5.5);
+  \foreach \x/\y in {1/1,4/1,7/1,1/4,8/4,4/6,7/6,1/6} {\fill[orange!30] (\x-1,\y) rectangle (\x+1,\y+1);}
+  \draw[gray!50] (0,0) grid (10,8);
+  \draw[very thick] (0,0) rectangle (10,8);
+  \foreach \x/\y in {1/1,4/1,7/1,1/4,8/4,4/6,7/6,1/6} {\draw[very thick,red!75!black] (\x,\y) -- (\x,\y+1);}
+  \node[fill=blue!18,inner sep=1.5pt] at (5,4) {$S$};
+\end{tikzpicture}
+\caption{The proof of \cref{lem:area}: edges $e$ (red) outside $S$ and off the boundary whose pairs of
+plaquettes (orange) are disjoint. Each has, whatever the rest of $(T,F)$ is, probability at least $\delta$ to
+make the pair good.}\label{fig:dominoes}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:main}]
+\emph{Every KMS state is some $\omega_\nu$.} \phantomsection\label{n:47}Let $\varepsilon_\ell=(1-\delta)^{c\ell^2}$, let $z=A_\mu r$, \phantomsection\label{n:48}and write $\Sigma_g$, $\Sigma_b$ for sums over the good and the other pairs
+$(T,F)$ with the weights of \eqref{eq:TF}. By \cref{lem:charge}, applied also to $x=\one$,
+\[
+G_z(x)=\frac{\kappa_z\Sigma_g\Tr(A_\mu B_TD_Fx)+\Sigma_b\Tr(zB_TD_Fx)}
+{\kappa_z\Sigma_g\Tr(A_\mu B_TD_F)+\Sigma_b\Tr(zB_TD_F)} .
+\]
+Here $|\Tr(zB_TD_Fx)|\le\|x\|\Tr(zB_TD_F)\le\|x\|\Tr(A_\mu B_TD_F)$, because $zB_TD_F$ is a projection below
+$A_\mu B_TD_F$. Comparing this and $G_\mu(x)$ with the ratio of the two good sums gives
+$|G_z(x)-G_\mu(x)|\le4\|x\|\varepsilon_\ell/\bigl(\kappa_z(1-\varepsilon_\ell)\bigr)$. Since $n^{-4\ell-2}\le\kappa_z\le1$
+and $\varepsilon_\ell$ is exponentially small in $\ell^2$, this tends to zero uniformly in $z$. By \cref{lem:sectors},
+\cref{prop:finite} and $\sum_r A_\mu r=A_\mu$,
+\[
+\omega(x)=\sum_\mu\omega(A_\mu)\,G_\mu(x)+o(1)=\int\tau_T(x)\,d\nu_\ell(T)+o(1),\qquad
+\nu_\ell=\sum_\mu\omega(A_\mu)\,\pi_\mu .
+\]
+The measures $\nu_\ell$ are mixtures of finite volume Gibbs measures of the Ising model, so every limit point $\nu$
+of $\nu_\ell$ is a Gibbs measure \cite[Chapter~6]{FV17}. Since $\tau_T(x)$ depends on finitely many plaquettes,
+$\omega(x)=\int\tau_T(x)\,d\nu(T)$, and the same subsequence serves all $x$.
+
+\emph{Every $\omega_\nu$ is a KMS state.} For $x,y$ supported away from the boundary of $V$, cyclicity of the trace
+and $[A_\mu,x]=[A_\mu,y]=[A_\mu,H_V]=0$ give $G_\mu(x\,\alpha_{i\beta}(y))=G_\mu(yx)$. So every limit point of the states
+$G_\mu$, as $\ell\to\infty$, is a $\beta$-KMS state. Take $\mu=\emptyset$ and $\mu=Z$. Then $\pi_\mu$ is the Ising model
+with plus and with minus boundary condition, which converge to the extremal measures $\nu_+$ and $\nu_-$
+\cite[Chapter~3]{FV17}, and by \cref{prop:finite} $G_\mu$ converges to $\omega_{\nu_\pm}$. Every Gibbs measure of
+the two-dimensional Ising model with these parameters is a convex combination of $\nu_+$ and $\nu_-$. For $h\neq0$
+there is only one, by the Lee--Yang theorem and the work of Lebowitz and Martin-L\"of \cite{LY52,LML72}. For $h=0$
+\phantomsection\label{n:30}and $J\le J_c=\tfrac12\ln(1+\sqrt2)$ the spontaneous magnetisation vanishes \cite{Yan52}, so again there is only
+one \cite{LML72}. The case $h=0$, $J>J_c$ is the theorem of Aizenman \cite{Aiz80} and Higuchi \cite{Hig81}. Hence
+every $\omega_\nu$ is a KMS state.
+
+\emph{Correlations.} \phantomsection\label{n:49}Put $t_T=(e^\beta-1)^{|T|}\Tr(A_\mu B_TW)$. For $Q$ away from the boundary,
+\[
+G_\mu\Bigl(\prod_{p\in Q}B_p\Bigr)=\frac{\sum_T(e^\beta-1)^{|T|}\Tr(A_\mu B_{T\cup Q}W)}{\sum_Tt_T}.
+\] The term of $T$ in the numerator equals $(e^\beta-1)^{-|Q\setminus T|}\,t_{T\cup Q}$. Grouping by $T'=T\cup Q\supset Q$ gives the factor
+$\sum_{R\subset Q}(e^\beta-1)^{-|R|}=(e^\beta/(e^\beta-1))^{|Q|}$ times $\pi_\mu(Q\subset T')$. Pass to the limit and
+use linearity in $\nu$. This gives \eqref{eq:corr}, which also shows that $\omega_\nu$ determines $\nu$. The map is
+affine by definition.
+\end{proof}
+
+\section{The phase diagram}\label{sec:phase}
+
+As $\beta$ runs from $0$ to $\infty$ the parameters $(J,h)$ of \eqref{eq:qJh} trace a curve, and the transitions
+of \cref{thm:phase} are its crossings of the segment $h=0$, $J>J_c$ (\cref{fig:plane}).
+
+\begin{figure}[htbp]
+\centering
+\input{fig_plane}
+\caption{The curves followed by the Ising parameters $(J,h)$ as the temperature varies, for groups of order $n=24$ and
+five edge weights $K$. All start at $h=-\infty$, $J=\frac14\ln n$. The thick segment $h=0$, $J>J_c=\frac12\ln(1+\sqrt2)$
+carries two Gibbs measures; the dot is the Ising critical point. The curves with $K<K_*$ cross the thick segment, the
+curve with $K=K_*$ passes through the critical point, and those with $K>K_*$ cross below it.}\label{fig:plane}
+\end{figure}
+
+\begin{proof}[Proof of \cref{thm:phase}]
+(a) By \cref{thm:main} and the facts on the Ising model quoted in its proof, there are several KMS states exactly
+when $h=0$ and $J>J_c$, that is when $e^\beta=1+nq^2$ and $q>(1+\sqrt2)^2$, and they are the combinations of
+$\omega_\pm=\omega_{\nu_\pm}$. The magnetisation of $\nu_\pm$ is $\pm(1-\sinh^{-4}2J)^{1/8}$ \cite{Yan52}, and
+$\sinh2J=(q-1)/(2\sqrt q)$, so it is $\pm m$. By \eqref{eq:corr},
+$\omega_\pm(B_p)=(1+1/(nq^2))(1\pm m)/2$. By \eqref{eq:tau} and \cref{lem:count}, $\tau_T(A_e)$ is $1$ for
+$e\in E(T)$ and $1/q$ otherwise, so $\omega_\nu(A_e)=1-(1-1/q)\,\nu(\sigma_p=\sigma_{p'}=-1)$ for the plaquettes
+$p,p'$ next to $e$. The probability of two minus spins is $(1-\langle\sigma_p\rangle-\langle\sigma_{p'}\rangle+
+\langle\sigma_p\sigma_{p'}\rangle)/4$, and the last term is the same in $\nu_+$ and $\nu_-$.
+
+(b) If $K\le-\tfrac12$ then $q\ge(n-1)e^{\beta/2}$, so $nq^2>e^\beta-1$ and $h<0$ at every $\beta$. Let $K>-\tfrac12$.
+Since $\partial_\beta\ln q=-K(q-1)/q$ is at most $\max(-K,0)$,
+\[
+\partial_\beta h\ge\tfrac12\Bigl(\frac{e^\beta}{e^\beta-1}-2\max(-K,0)\Bigr)>0 ,
+\]
+and $h$ runs from $-\infty$ to $\infty$ as $\beta$ runs through $(0,\infty)$; for $K<0$ the second limit holds because
+$(e^\beta-1)/q^2$ grows like $e^{(1+2K)\beta}/(n-1)^2$. So $h=0$ for exactly one $\beta$. There $e^{-\beta K}=(q-1)/(n-1)$
+and $\beta=\ln(1+nq^2)$, that is
+\begin{equation}\label{eq:line}
+K=\frac{\ln\frac{n-1}{q-1}}{\ln(1+nq^2)} .
+\end{equation}
+So the value of $q$ at this $\beta$ is an injective function of $K\in(-\tfrac12,\infty)$. It is continuous. It tends to $1$
+as $K\to\infty$, since $h=0$ forces $e^\beta>1+n$ and then $q-1<(n-1)(1+n)^{-K}$. It tends to $\infty$ as
+$K\to-\tfrac12$: the right side of \eqref{eq:line} exceeds $-\tfrac12$ for every $q>1$, because
+$(n-1)^2(1+nq^2)>(q-1)^2$, and it tends to $\infty$ as $q\to1$, so a bounded $q$ would keep $K$ away from $-\tfrac12$. Hence it decreases, and the right side of \eqref{eq:line} decreases
+from $\infty$ to $-\tfrac12$ as $q$ runs through $(1,\infty)$. Therefore $q>3+2\sqrt2$ at the point $h=0$ exactly when
+$-\tfrac12<K<K_*(n)$, and $K_*(n)>-\tfrac12$. Now $K_*(n)>0$ exactly when $n-1>2+2\sqrt2$, that is $n\ge6$, and
+$K_*(n)<1$ because $(n-1)/(2+2\sqrt2)<1+(3+2\sqrt2)^2n$. For $K=0$ one has $q=n$.
+\end{proof}
+
+\Cref{fig:kstar} shows $K_*(n)$. It tends to $1$ as $n\to\infty$, at a logarithmic rate.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_kstar}
+\caption{The end point $K_*(n)$ of the line of transitions as a function of the order of the group. A first-order
+transition happens for the pairs $(n,K)$ in the shaded region, at one temperature for each; above the curve the
+state is unique at every temperature. The marked orders include those of $\ZZ_2$, $S_3$, $S_4$ and $A_5$.}\label{fig:kstar}
+\end{figure}
+
+At $K=K_*(n)$ and $h=0$ the Ising model is critical and \eqref{eq:corr} reads
+$\omega(B_pB_{p'})-\omega(B_p)\omega(B_{p'})=\bigl(e^\beta/(e^\beta-1)\bigr)^2\langle\sigma_p\sigma_{p'}\rangle/4$,
+which decays like $|p-p'|^{-1/4}$ \cite{MW73}. \Cref{fig:corr} compares this power law with the decay in an
+extremal state on the line, both computed from the Toeplitz determinants for diagonal spin correlations \cite{MW73}.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_corr}
+\caption{Correlations of two plaquette terms along a diagonal, on logarithmic scales, for groups of order $6$. Dots:
+at the end point $K=K_*(6)$ of the line, where they decay as $|p-p'|^{-1/4}$ (dashed). Circles: in either extremal
+state on the line at $K=0$, $\beta=\ln217$, where they decay exponentially.}\label{fig:corr}
+\end{figure}
+
+
+\subsection*{Free energy and latent heat}
+
+\phantomsection\label{n:31}By \eqref{eq:Z} and \cref{prop:finite}, the logarithm of the partition function per plaquette is
+\[
+f(\beta)=\lim_{\ell\to\infty}\frac{\ln\Tr e^{-\beta H_V}}{\ell^2}
+=-\beta+\tfrac12\ln\bigl((e^\beta-1)\,nq\bigr)+P(J,h),
+\]
+where $P(J,h)$ is the limit of $\ell^{-2}$ times the logarithm of the Ising partition function. At a transition the
+derivative of $P$ in $J$ is continuous and that in $h$ jumps by $2m$. Differentiating, the energy $-f'(\beta)$ per
+plaquette jumps by
+\[
+\Delta u=m\Bigl(1+\frac1{nq^2}+2K\Bigl(1-\frac1q\Bigr)\Bigr),
+\]
+which is positive for $K>-\tfrac12$, and the entropy $f+\beta u$ per plaquette by $\beta\,\Delta u$. These are first-order transitions with a latent
+heat. \Cref{fig:jump} shows how the jump of $\omega(B_p)$ closes at the end of the line, with the Ising exponent
+$1/8$. \Cref{fig:latent} shows the jumps of the energy and of the entropy along the lines. At the zero
+temperature end the jump of the energy vanishes while that of the entropy tends to
+$\ln\bigl(n(n-1)^2\bigr)$: along the line $q\to\infty$ and $m\to1$ there, and $\beta(1+2K)\to\ln\bigl(n(n-1)^2\bigr)$.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_latent}
+\caption{The jumps of the energy and of the entropy per plaquette along the lines of transitions, for groups of order
+$2$, $6$, $24$ and $168$. Both vanish at the Ising end point $K=K_*(n)$. The dots at $K=-\frac12$ mark the value
+$\ln\bigl(n(n-1)^2\bigr)$.}\label{fig:latent}
+\end{figure}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=12cm,y=3.8cm]
+  \draw[->] (-0.5,0)--(0.47,0) node[right] {$K$};
+  \draw[->] (-0.5,0)--(-0.5,1.16) node[above] {jump of $\omega(B_p)$};
+  \foreach \k in {-0.5,-0.25,0,0.25}{\draw (\k,0)--(\k,-0.02) node[below] {\small$\k$};}
+  \foreach \v in {0.25,0.5,0.75,1}{\draw (-0.5,\v)--(-0.504,\v) node[left] {\small$\v$};}
+  \draw[thick] plot coordinates {(-0.3719,0.000) (-0.3719,0.205) (-0.3719,0.299) (-0.3720,0.398) (-0.3720,0.474) (-0.3722,0.531) (-0.3725,0.595)
+    (-0.3730,0.648) (-0.3741,0.705) (-0.3752,0.739) (-0.3772,0.784) (-0.3801,0.825) (-0.3845,0.865) (-0.3899,0.899)
+    (-0.3975,0.931) (-0.4064,0.956) (-0.4168,0.974) (-0.4260,0.985) (-0.4367,0.993) (-0.4441,0.996) (-0.4518,0.999)
+    (-0.4588,1.000) (-0.4644,1.000) (-0.4682,1.000) (-0.4732,1.000) (-0.4766,1.000) (-0.4808,1.000) (-0.4847,1.000)
+    (-0.4891,1.000) (-0.4931,1.000) (-0.5000,1.000)};
+  \node[above right] at (-0.3719,0.02) {\small$n=2$};
+  \draw[thick] plot coordinates {(0.0066,0.000) (0.0066,0.204) (0.0066,0.296) (0.0065,0.395) (0.0064,0.469) (0.0061,0.526) (0.0054,0.589)
+    (0.0043,0.642) (0.0021,0.698) (-0.0001,0.732) (-0.0044,0.777) (-0.0105,0.818) (-0.0199,0.859) (-0.0319,0.893)
+    (-0.0496,0.926) (-0.0713,0.951) (-0.0987,0.971) (-0.1248,0.983) (-0.1588,0.992) (-0.1849,0.996) (-0.2153,0.998)
+    (-0.2458,0.999) (-0.2734,1.000) (-0.2939,1.000) (-0.3222,1.000) (-0.3426,1.000) (-0.3691,1.000) (-0.3945,1.000)
+    (-0.4240,1.000) (-0.4512,1.000) (-0.5000,1.000)};
+  \node[above right] at (0.0066,0.02) {\small$6$};
+  \draw[thick] plot coordinates {(0.2328,0.000) (0.2328,0.203) (0.2328,0.295) (0.2328,0.393) (0.2326,0.467) (0.2323,0.524) (0.2316,0.587)
+    (0.2303,0.639) (0.2279,0.696) (0.2255,0.730) (0.2209,0.774) (0.2142,0.815) (0.2037,0.856) (0.1902,0.891)
+    (0.1700,0.924) (0.1449,0.950) (0.1123,0.970) (0.0804,0.982) (0.0374,0.992) (0.0032,0.996) (-0.0379,0.998)
+    (-0.0807,0.999) (-0.1208,1.000) (-0.1515,1.000) (-0.1949,1.000) (-0.2270,1.000) (-0.2698,1.000) (-0.3120,1.000)
+    (-0.3624,1.000) (-0.4104,1.000) (-0.5000,1.000)};
+  \node[above right] at (0.2328,0.02) {\small$24$};
+  \draw[thick] plot coordinates {(0.4097,0.000) (0.4097,0.203) (0.4097,0.295) (0.4096,0.393) (0.4095,0.467) (0.4092,0.524) (0.4085,0.587)
+    (0.4073,0.639) (0.4051,0.695) (0.4028,0.729) (0.3984,0.773) (0.3920,0.814) (0.3820,0.856) (0.3691,0.890)
+    (0.3495,0.923) (0.3246,0.949) (0.2919,0.970) (0.2589,0.982) (0.2135,0.991) (0.1762,0.996) (0.1302,0.998)
+    (0.0807,0.999) (0.0329,1.000) (-0.0047,1.000) (-0.0595,1.000) (-0.1011,1.000) (-0.1582,1.000) (-0.2163,1.000)
+    (-0.2883,1.000) (-0.3596,1.000) (-0.5000,1.000)};
+  \node[above right] at (0.4097,0.02) {\small$168$};
+\end{tikzpicture}
+\caption{The jump $\bigl(1+1/(nq^2)\bigr)m$ of the plaquette expectation along the transition line, as a function of
+$K$, for $n=2,6,24,168$. It tends to one at the zero temperature point $K=-\tfrac12$.}\label{fig:jump}
+\end{figure}
+
+\subsection*{Random plaquette strengths}
+
+\phantomsection\label{n:32}Let the plaquette terms have their own strengths,
+\[
+H_\zeta=\sum_p\zeta_p(\one-B_p)+K\sum_e(\one-A_e),\qquad\zeta_p\in[a,b]\subset(0,\infty).
+\]
+
+\begin{corollary}\label{cor:disorder}
+Let the $\zeta_p$ be independent, with one distribution which has a density on $[a,b]$, and let $\beta>0$ and
+$K\in\RR$. Then for almost every choice of the $\zeta_p$ there is exactly one $\beta$-KMS state of $H_\zeta$.
+\end{corollary}
+
+\begin{proof}
+The proof in \cref{sec:kms} that every KMS state is some $\omega_\nu$ uses the strengths only as
+weights. The factor $(e^\beta-1)^{|T|}$ becomes $\prod_{p\in T}(e^{\beta\zeta_p}-1)$, the field of the Ising model at
+$p$ becomes $h_p=\tfrac12\ln\bigl((e^{\beta\zeta_p}-1)/(nq^2)\bigr)$, and in \cref{lem:area} one puts
+$e^{\beta b}-1$ for $e^\beta-1$. So every $\beta$-KMS state is $\int\tau_T\,d\nu(T)$ for a Gibbs measure $\nu$ of the
+Ising model with coupling $J$ and fields $h_p$. These fields are independent, bounded,
+with one density, and $J$ does not depend on $\zeta$. In two
+dimensions the free energy of such a model is then differentiable in a uniform field added to all $h_p$
+\cite[Theorem~IV.1]{AGL12}, see also \cite{AW90}. At a point of differentiability the averages of the magnetisation over
+large squares tend, almost surely, to the derivative, for every boundary condition \cite[Proposition~IV.3]{AGL12}. So
+if $D_p$ is the difference of the magnetisations at $p$ with plus and with minus boundary condition, the averages of
+$D_p$ over large squares tend to zero. The field $D$ is stationary and ergodic, so $D_p$ has mean zero; it is
+nonnegative, hence zero for all $p$, almost surely. By the FKG inequality every Gibbs measure lies between the
+measures with minus and with plus boundary condition, which are now equal. KMS states exist, for instance the limit points of the
+states $G_\emptyset$, so there is exactly one.
+\end{proof}
+
+For instance, take $K$ with a transition in \cref{thm:phase} and let $\zeta_p$ be uniform on an interval around $1$.
+However short the interval, at any given temperature almost every
+choice has exactly one equilibrium state. \Cref{fig:disorder} shows how fast the two boundary conditions lose
+their difference in a simulation.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_disorder}
+\caption{The difference between the magnetisations with plus and with minus boundary condition, averaged over the central
+square of half the side, in the Ising model of \cref{cor:disorder}, for $S_3$, $K=0$ and $\beta=\ln217$, with $\zeta_p$ uniform on $[1-w,1+w]$.
+Heat bath dynamics of two chains, started from all plus and all minus and driven by the same random numbers: by
+monotonicity their expected difference at a finite time is not smaller than the equilibrium difference. Means over
+the second half of runs of $4000$ to $12000$ sweeps, and over $16$ runs, each with its own strengths, for sides $8$,
+$16$ and $32$, $8$ for side $64$ and $6$ for side $96$; the bars are one standard error.}\label{fig:disorder}
+\end{figure}
+
+
+\section{Preparing the states}\label{sec:prepare}
+
+The classical model behind the equilibrium states is a ferromagnetic Ising model, and these can be sampled
+efficiently. Jerrum and Sinclair gave a fully polynomial randomised
+approximation scheme for the partition function of a ferromagnetic Ising system whose fields have one sign
+\cite{JS93}, Randall and Wilson used the random cluster representation to sample its spin configurations \cite{RW99}, and for equal couplings without field Guo and Jerrum showed that random cluster dynamics
+is rapidly mixing \cite{GJ18}. For commuting Hamiltonians, reductions of the preparation of Gibbs states to classical
+sampling were given by Hwang and Jiang \cite{HJ26}, and for the toric code a polynomial time preparation by
+dissipative dynamics is due to Ding, Landau, Li, Lin and Zhang \cite{DLLLZ26}. Here one gets the following.
+
+
+\begin{figure}[htbp]
+\centering
+\input{fig_prepare}
+\caption{The preparation of a state on a square. 1: a set $T$ of plaquettes is sampled from the Ising model. 2: labels are
+drawn, closed on the edges of $T$ and broken with probability $1-1/q$ on the others. 3: the loop operators are
+applied to the string nets, each controlled by the ancilla of its plaquette. 4: the ancillas are returned to a
+fixed state in the order of decreasing distance to the complement of $T$, the numbers shown.}\label{fig:prepare}
+\end{figure}
+
+\begin{corollary}\label{cor:prepare}
+Let $\beta>0$, $K\in\RR$, and let $\omega$ be an extremal $\beta$-KMS state of $H_K$. \phantomsection\label{n:33}There are states $\rho_\ell$ of
+the squares of side $\ell$ which converge to $\omega$ on every local observable and have the following property. For
+every $\varepsilon>0$ a state within trace distance $\varepsilon$ of $\rho_\ell$ can be prepared as follows. A
+randomised classical computation of time polynomial in $\ell$ and $1/\varepsilon$ is followed by a quantum circuit on
+the square and one ancilla per plaquette, a system with basis $G$. The circuit depends on the outcome of that
+computation; it has $O(\ell^2)$ local gates and depth $O\bigl(\sqrt{\ln(\ell/\varepsilon)}\bigr)$. The constants depend on $G$, $\beta$ and $K$.
+\end{corollary}
+
+\begin{proof}
+\phantomsection\label{n:50}Let $\rho^-$ and $\rho^+$ be the Gibbs states of the square with open and with closed boundary edges,
+\[
+\rho^-=\frac{e^{-\beta H_V}}{\Tr e^{-\beta H_V}},\qquad\rho^+=\frac{A_Ze^{-\beta H_V}}{\Tr(A_Ze^{-\beta H_V})}.
+\]
+By \cref{lem:weight},
+$\rho^-=\sum_T\pi^-(T)\,\rho^-_T$ with $\rho^-_T=B_TW/\Tr(B_TW)$ and $\pi^-(T)$ proportional to
+$\lambda^{|T|}q^{b(T)}$; and $\rho^+=\sum_T\pi^+(T)\,\rho^+_T$ with $\rho^+_T=A_ZB_TW/\Tr(A_ZB_TW)$ and
+$\pi^+=\pi_\emptyset$ as in \cref{prop:finite}. In the Ising description $\pi^+$ has the plus boundary condition, and
+$\pi^-$, in which no bond leaves $L$, the minus boundary condition. Hence $\rho^\pm$ converges to
+$\omega_{\nu_\pm}$ as $\ell\to\infty$: for $\rho^+=G_\emptyset$ this was shown in the proof of \cref{thm:main}, and for $\rho^-$ the same
+argument applies with $\pi^-$, since $\Tr(B_TWx)=\tau_T(x)\Tr(B_TW)$ by \cref{lem:tau} summed over $\mu$. The states $\omega_{\nu_+}$ and $\omega_{\nu_-}$,
+which may coincide, are all the extremal $\beta$-KMS states. If $h>0$, or $h=0$ and $\omega=\omega_{\nu_+}$, let
+$\rho_\ell=\rho^+$, and let $\rho_\ell=\rho^-$ in all other cases; \phantomsection\label{n:51}write $\pi$ and $\rho_T$ for the corresponding
+$\pi^\pm$ and $\rho^\pm_T$.
+
+The three steps of the circuit and the order in which the ancillas are cleared are drawn in \cref{fig:prepare}.
+
+\emph{The plaquettes.} With this choice all local fields of $\pi$, those from the boundary condition included, have
+one sign. An Ising model of this kind is the model without field on the graph with one more vertex, joined to each
+plaquette with a coupling equal to the absolute value of its field: the spin $\sigma_p$ is that common sign times the
+product of the spins at $p$ and at the new vertex. Fields of one sign are what \cite{JS93} asks for. Hence the sampler of
+\cite{RW99} gives a sample of $T$ whose law is within total variation distance $\varepsilon/3$ of $\pi$, in time
+polynomial in $\ell$ and $1/\varepsilon$. Whatever the
+other spins are, a plaquette lies outside $T$ with probability at least $\delta_0=(1+(e^\beta-1)/n)^{-1}$, since
+adding it to $T$ multiplies the weight by at most $\lambda q^4=(e^\beta-1)/n$. So the probability that $T$ contains
+all plaquettes of some square of side $j$ is at most $\ell^2(1-\delta_0)^{j^2}$, which is below $\varepsilon/3$ for a
+$j$ of order $\sqrt{\ln(\ell/\varepsilon)}$; at low temperature $j^2$ is about $e^\beta\ln(3\ell^2/\varepsilon)/n$. We replace a sample containing such a square by $T=\emptyset$. The law of
+$T$ is then still within $\varepsilon$ of $\pi$, and every plaquette of $T$ is joined to a plaquette outside $T$,
+possibly outside $L$, by a path of at most $2j$ plaquettes, consecutive ones sharing an edge.
+
+\emph{The labels.} Given $T$, draw a labelling $c$ with probability proportional to $W(c)$ among those closed on
+$E(T)$, and also on $Z$ in the case of $\rho^+$. By \cref{lem:count} the other edges are then closed independently
+with probability $1/q$, and a labelling with prescribed closed and broken edges is drawn vertex by vertex in the order
+used in the proof of that lemma.
+
+\emph{The loops.} Prepare $|c\rangle$ on the vertices and $n^{-1/2}\sum_{g}|g\rangle$ on the ancilla of each plaquette
+of $T$, and apply the loop operators $U_p^g$ controlled by the ancillas. Each such gate acts on one ancilla and on the four
+vertices of $p$. The loop operators commute, so the plaquettes can be treated in four layers, by the parities of
+their two coordinates. The state is now $n^{-|T|/2}\sum_{g\in G^T}|g\rangle\,U^g|c\rangle$. The classical value $c$ is
+known, so the ancillas can be returned to a fixed state: for neighbouring plaquettes $p$ and $p'$, (P1) shows that
+$g_p$ is determined by $g_{p'}$ and by one label of the common edge before and after. Taking for $p'$ the next
+plaquette on a shortest path from $p$ to the complement of $T$, one clears the ancillas in the order of decreasing
+distance from that complement, in $O(j)$ layers. What remains on the vertices is
+$n^{-|T|/2}\sum_gU^g|c\rangle=n^{|T|/2}B_T|c\rangle$. Averaged over the diagonal state $AW/\Tr(AW)$ of $c$, with
+$A=A_{E(T)}$ or $A_{E(T)}A_Z$, this gives $n^{|T|}B_TAWB_T/\Tr(AW)$. Since $B_T$ commutes with $W$
+and with $A_Z$, and $\Tr(B_TAW)=n^{-|T|}\Tr(AW)$ by \cref{lem:free}, this state is $\rho_T$.
+\end{proof}
+
+For $K>-\tfrac12$ and large $\beta$ one has $h>0$, so $\rho_\ell=\rho^+$; as $\beta\to\infty$ at fixed $\ell$, the set $T$
+consists of all plaquettes and the circuit prepares a ground state of the square. Its depth
+is then of order $\ell$, the order which local circuits need in order to create topological order \cite{BHV06}. At
+positive temperature the depth is $O(\sqrt{\ln\ell})$, an explicit form, for these models, of the absence of
+topological order shown by Hastings \cite{Has11}. Away from the end points of the lines the sample of $T$ has a
+finite correlation length in each extremal state. At an end point it has none; the long range correlations then sit
+in the classical sample, and the quantum circuit is as shallow as elsewhere.
+
+\section{What a measurement would see}\label{sec:measure}
+
+With plaquette terms alone the smallest group with a transition has six elements; let it be the symmetric group $S_3$, take $K=0$, and measure
+$\beta$ in units of the inverse plaquette gap. Each half-edge is a six-level system. The transition is at
+$\beta=\ln217\approx5.38$, where $m=(7/25)^{1/4}$. \Cref{tab:s3} lists the two coexisting states; the values of
+$\omega(A_e)$ use the nearest neighbour correlation, and the entropies the free energy, of the Ising model with
+$J=\tfrac14\ln6$, both from Onsager's solution \cite{Ons44}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+state & $\omega(B_p)$ & probability of a broken edge & energy per plaquette & entropy per plaquette\\
+\midrule
+$\omega_+$ & $0.868$ & $0.061$ & $0.132$ & $0.75$\\
+$\omega_-$ & $0.137$ & $0.667$ & $0.863$ & $4.68$\\
+\bottomrule
+\end{tabular}
+\caption{The two equilibrium states of the $S_3$ model with plaquette terms alone at $\beta=\ln217$. The largest
+possible entropy is $3\ln6\approx5.38$.}\label{tab:s3}
+\end{table}
+
+In the first state most plaquettes are satisfied and the lattice is close to the string-net ground state; in the
+second most edges are broken. The observables of \cref{tab:s3} are measured plaquette by plaquette and edge by edge,
+and $\omega(A_e)$ needs only the labels of one edge. \Cref{fig:curves} shows both quantities on infinite cylinders of width $6$, $10$ and $14$, computed from the
+largest eigenvector of the transfer matrix of the Ising model, and \cref{fig:samples} shows one configuration of
+each phase, sampled by the cluster algorithm of Swendsen and Wang \cite{SW87}.
+On a finite patch the jump is rounded and shifted, as for any
+first-order transition, and local thermalising dynamics is expected to be slow near it. \Cref{cor:prepare} prepares
+both states without thermalisation, so the exact values above are a test for a device or an algorithm which produces
+thermal states. Larger groups have wider ranges of $K$: $K_*(24)\approx0.23$ for $S_4$ and $K_*(60)\approx0.33$ for the
+alternating group on five letters. The group of order two needs $-\tfrac12<K<K_*(2)\approx-0.37$ and one qubit per
+half-edge; at $K=-0.4$ its transition is at $\beta\approx4.85$, where $\omega(B_p)$ is $0.973$ in $\omega_+$ and $0.034$ in
+$\omega_-$.
+
+
+\begin{figure}[htbp]
+\centering
+\input{fig_curves}
+\caption{The expectation of a plaquette term and the probability of a broken edge in the $S_3$ model with plaquette terms
+alone, from the right side of \eqref{eq:corr} and the corresponding formula for edges on cylinders of width $6$, $10$
+and $14$ plaquettes; the edges are those between neighbouring plaquettes of one ring. The dots at $\beta=\ln217$
+are the exact values in the two states of \cref{tab:s3}.}\label{fig:curves}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_samples}
+\caption{The central $20\times20$ plaquettes of a square of side $192$ at $\beta=\ln217$, with closed (left) and open
+(right) boundary, for $S_3$. The plaquettes of $T$ are shaded and broken edges are drawn with a gap. Over $2000$
+cluster updates and a central window of side $64$, the estimates, with one standard error from batch means, are
+$\omega(B_p)=0.867\pm0.002$ and $0.137\pm0.003$
+(exact values $0.8677$ and $0.1369$) and $0.061\pm0.001$ and $0.667\pm0.003$ for the probability of a broken edge ($0.0611$ and
+$0.6673$).}\label{fig:samples}
+\end{figure}
+
+\section{Other fusion categories}\label{sec:fusion}
+
+In this section we prove \cref{thm:fusion}. Here $\mathcal C$ is a unitary fusion category with commutative fusion
+ring, $\mathcal I$ its set of simple objects, $d_a$ the dimension of $a\in\mathcal I$ and
+\phantomsection\label{n:35}$R=\bigoplus_{a\in\mathcal I}a$. The model is that of \cref{sec:model} with $\mathcal C$ in the place of the group
+\cite{LW05,BK25}: the space of a vertex is $\bigoplus_{a,b,c,d\in\mathcal I}\mathcal C(a\otimes b,c\otimes d)$, with
+the labels placed as in \cref{fig:model}, $A_e$ asks the two labels of $e$ to agree, and $B_p$ is the Levin--Wen
+plaquette projection on the range of $A_p$ and zero on its complement. Put
+\[
+\Delta=\sum_ad_a,\qquad D^2=\sum_ad_a^2,\qquad q_0=\Delta^2/D^2 .
+\]
+
+\subsection*{Counting with characters}
+
+\phantomsection\label{n:36}The fusion ring has $|\mathcal I|$ characters $\chi$, and $\chi(a^*)=\overline{\chi(a)}$. Let
+$f_\chi=\sum_a|\chi(a)|^2$ and $r_\chi=\chi(R)=\sum_a\chi(a)$. Then $r_\chi$ is real. One has $|\chi(a)|\le d_a$,
+since $\chi(a)$ is an eigenvalue of a matrix with nonnegative entries whose largest eigenvalue is $d_a$. Hence
+$1\le f_\chi\le D^2$ and $|r_\chi|\le\Delta$, and the character $\chi=d$ has $f_d=D^2$ and $r_d=\Delta$. For an
+object $X$, orthogonality of characters gives $\dim\mathcal C(1,X)=\sum_\chi\chi(X)/f_\chi$. \phantomsection\label{n:37}In particular a vertex
+has a space of dimension $N_4=\dim\mathcal C(1,R^{\otimes4})=\sum_\chi r_\chi^4/f_\chi$, and the term $\chi=d$
+shows that $N_4\ge\Delta^4/D^2$.
+
+\begin{lemma}\label{lem:dim}
+Let $T$ be a set of plaquettes of a square with vertex set $V$, let $E(T)$ be the set of edges of the plaquettes of
+$T$, and let $B_T=\prod_{p\in T}B_p$. Then
+\begin{equation}\label{eq:dim}
+\Tr B_T=\prod_c\sum_\chi f_\chi^{|E_c|-|V_c|-|T_c|}\,r_\chi^{\,4|V_c|-2|E_c|},
+\end{equation}
+where $c$ runs through the connected components of the graph $(V,E(T))$, the sets $V_c$ and $E_c$ are the vertices
+and edges of $c$, and $T_c$ consists of the plaquettes of $T$ with edges in $E_c$.
+\end{lemma}
+
+\begin{proof}
+The edges of $E(T)$ are closed on the range of $B_T$, and $B_T$ factors over the components. \phantomsection\label{n:52}Fix $c$ and let
+$k=4|V_c|-2|E_c|$ be the number of half-edges at its vertices which belong to no edge of $E_c$. The vertices of $c$,
+with the edges of $E_c$ closed and the $k$ other labels free, span the space of string nets on a thickening of the
+graph $c$. This surface is a sphere with $|E_c|-|V_c|+2$ holes, one for each face of the planar graph $c$, and the
+free labels sit at marked points on the boundaries of the holes. A plaquette of $T_c$ is a face without marked
+points, and $B_p$ is the projection onto the nets which live on the surface with this hole capped
+\cite[Theorem~3.9]{Kir11}. So the range of $B_T$ is the space of string nets on a sphere with
+$g=|E_c|-|V_c|+2-|T_c|$ holes whose boundaries carry $k_1,\dots,k_g$ marked points, $\sum_ik_i=k$, each labelled by
+$R$. \phantomsection\label{n:53}Let $\mathcal Z$ be the Drinfeld centre of $\mathcal C$, let $F\colon\mathcal Z\to\mathcal C$ be the forgetful
+functor and $I$ its adjoint. The space is $\mathcal Z\bigl(1,I(R^{\otimes k_1})\otimes\dots\otimes
+I(R^{\otimes k_g})\bigr)$ \cite[Theorems~6.4 and~7.3]{Kir11}, \cite{BalK10}. Since
+$I(X)\otimes Y\cong I(X\otimes F(Y))$, it is isomorphic to
+$\mathcal C\bigl(1,R^{\otimes k_1}\otimes FI(R^{\otimes k_2})\otimes\dots\otimes FI(R^{\otimes k_g})\bigr)$. Now
+$FI(X)\cong\bigoplus_aa\otimes X\otimes a^*$ \cite[Theorem~8.2]{Kir11}, so that $\chi(FI(X))=f_\chi\,\chi(X)$, and
+the character formula gives the dimension $\sum_\chi f_\chi^{g-2}r_\chi^{k}$.
+\end{proof}
+
+For $\mathcal C=\mathrm{Vec}_G$ with $G$ abelian one has $f_\chi=n$ and $r_\chi\in\{0,n\}$, and \eqref{eq:dim}
+agrees with \cref{lem:count} at $K=0$.
+
+\subsection*{A classical model}
+
+\phantomsection\label{n:38}Let $s=\ln(e^\beta-1)$, and on a square of side $\ell$ let $Z_\ell(s)=\sum_Te^{s|T|}\Tr B_T$. Since
+$e^{-\beta(\one-B_p)}=e^{-\beta}(\one+(e^\beta-1)B_p)$, one has $Z_\ell(s)=e^{\beta\ell^2}\Tr e^{-\beta H_\ell}$,
+where $H_\ell$ is the sum of the plaquette terms of the square. Since $B_pe^{-\beta(\one-B_p)}=B_p$, the Gibbs state
+$\omega_{\ell,\beta}$ of $H_\ell$ satisfies
+\begin{equation}\label{eq:BpT}
+\omega_{\ell,\beta}(B_p)=\frac{e^\beta}{e^\beta-1}\,\mathbb P(p\in T),\qquad\mathbb P(T)\propto e^{s|T|}\Tr B_T .
+\end{equation}
+
+On the torus with $N\times N$ vertices, $N$ even, take $\tau_p\in\{0,1\}$ for each plaquette and a character
+\phantomsection\label{n:39}$\sigma_v$ for each vertex. Let $E(\tau)$ be the set of edges of the plaquettes with $\tau_p=1$, \phantomsection\label{n:54}let $\deg v$ be
+the number of edges of $E(\tau)$ at $v$, and let
+\[
+\Theta(\tau,\sigma)=\prod_vf_{\sigma_v}^{-1}|r_{\sigma_v}|^{4-\deg v}\prod_{uv\in E(\tau)}f_{\sigma_u}\,
+\one[\sigma_u=\sigma_v]\prod_{p\colon\tau_p=1}\frac{e^s}{f_{\sigma(p)}},
+\]
+where $\sigma(p)$ is the value of $\sigma$ at the corners of $p$, which the second product forces to be equal. Let
+\phantomsection\label{n:40}$Z^{\mathrm{per}}_N(s)$ be the sum of $\Theta$ and $\mathbb P_N$ the probability measure proportional to $\Theta$.
+For fixed $\tau$ the sum over $\sigma$ factorises over the components of $E(\tau)$. The same formulas on a square
+give $\sum_\sigma\Theta=e^{s|T|}\Tr B_T$ by \eqref{eq:dim}, the exponent of $r_\chi$ being even.
+
+\begin{lemma}\label{lem:per}
+The limits of $\ell^{-2}\ln Z_\ell(s)$ and of $N^{-2}\ln Z^{\mathrm{per}}_N(s)$ exist and are equal.
+\end{lemma}
+
+\begin{proof}
+The first limit exists \cite[Section~6.2]{BR97}. The configurations on the torus with $\tau=0$ on the $2N-1$
+plaquettes which close it up have the weights of a square of side $N-1$, so $Z^{\mathrm{per}}_N\ge Z_{N-1}$. \phantomsection\label{n:55}In the
+other direction let $\tau'$ be $\tau$ with these plaquettes set to $0$. A component $c$ of $E(\tau)$ on the torus
+contributes $\sum_\chi f_\chi^{u}|r_\chi|^{k}$ with $u=|E_c|-|V_c|-|T_c|$, and $u\ge-1$
+because the boundaries of the plaquettes of $T_c$ are independent cycles of $c$, unless $T_c$ is the whole torus,
+when $u=0$. As $1\le f_\chi\le D^2$ and $|r_\chi|\le\Delta$, the sum is at most $|\mathcal I|D^2$ times its
+term $\chi=d$. Use this for the at most $4N$ components which meet the removed plaquettes. Removing the plaquettes
+changes the terms $\chi=d$ by a factor $C_1^N$ at most, and at most $4^N$ configurations give the same $\tau'$.
+Hence $Z^{\mathrm{per}}_N\le C^NZ_{N-1}$, where $C$ depends only on $\mathcal C$ and $s$.
+\end{proof}
+
+\begin{lemma}\label{lem:rp}
+The law of $\tau$ under $\mathbb P_N$ is reflection positive with respect to the reflections of the torus in lines
+through the centres of a row or a column of plaquettes.
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{n:56}Let $\theta$ be the reflection which exchanges the columns of vertices $x$ and $1-x$. It fixes two lines of
+plaquette centres, which cut the torus into two halves (\cref{fig:rp}). Condition on $\tau$ on the plaquettes on these lines. Then
+$\Theta$ is the product of a factor for one half, the mirror image of this factor for the other half, and one kernel
+for each edge $uv$ which crosses a line: $f_{\sigma_u}\one[\sigma_u=\sigma_v]$ if $uv\in E(\tau)$, which the two
+plaquettes of the line next to $uv$ decide, and $|r_{\sigma_u}|\,|r_{\sigma_v}|$ otherwise. For a plaquette $p$ on a
+line with $\tau_p=1$ the factor $e^s/f_{\sigma(p)}$ is shared equally between the two halves, since $\sigma$ takes
+the same value at its four corners. Both kernels are positive semidefinite, hence so is their product, and therefore
+$\mathbb E_N\bigl[g\,\overline{g\circ\theta}\bigr]\ge0$ for every function $g$ of the variables of one closed half.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \fill[orange!18] (-3.5,0) rectangle (0.5,4);
+  \fill[blue!14] (0.5,0) rectangle (4.5,4);
+  \foreach \x in {-3,...,4} {\draw[gray!60] (\x,0) -- (\x,4); \node at (\x,-0.4) {\scriptsize $\x$};}
+  \foreach \y in {0,...,4} {\draw[gray!60] (-3.5,\y) -- (4.5,\y);
+    \draw[very thick] (0,\y) -- (1,\y) (-3.5,\y) -- (-3,\y) (4,\y) -- (4.5,\y);}
+  \foreach \x in {-3.5,0.5,4.5} {\draw[very thick,densely dashed,red!75!black] (\x,-0.15) -- (\x,4.35);}
+  \draw[<->,thick] (-0.0,4.7) -- (1.0,4.7);
+  \draw[<->,thick] (-1.0,5.15) -- (2.0,5.15);
+  \node at (3.1,4.9) {$\theta$};
+\end{tikzpicture}
+\caption{The reflection $\theta$ of \cref{lem:rp} on a torus with eight columns of vertices. It exchanges the
+columns $x$ and $1-x$ and fixes two lines of plaquette centres (dashed; the outer one is drawn twice). The thick
+edges cross these lines and carry the kernels of the proof.}\label{fig:rp}
+\end{figure}
+
+\subsection*{Proof of \cref{thm:fusion}}
+
+\begin{proof}
+Call a vertex \emph{bad} if the four plaquettes around it do not all have the same value of $\tau$. There are $14$
+bad patterns $\xi$. In the dual lattice the plaquettes are sites and a vertex is a unit block of four sites.
+Reflecting the pattern $\xi$ into all blocks gives a configuration $\tau^\xi$ of period two. \phantomsection\label{n:57}Let
+$Z_\xi=\sum_\sigma\Theta(\tau^\xi,\sigma)$ and $b_\xi=(Z_\xi/Z^{\mathrm{per}}_N)^{1/N^2}$. By \cref{lem:rp}, the
+chessboard estimate \cite[Theorem~5.8]{Bis09} and a sum over the patterns, \phantomsection\label{n:58}every set $\Gamma$ of vertices satisfies
+\begin{equation}\label{eq:chess}
+\mathbb P_N(\text{all vertices of }\Gamma\text{ are bad})\le b^{|\Gamma|},\qquad b=\sum_\xi b_\xi .
+\end{equation}
+To bound $b$, note that the configurations with no plaquette and with all plaquettes give
+$Z^{\mathrm{per}}_N\ge N_4^{N^2}$ and $Z^{\mathrm{per}}_N\ge e^{sN^2}$. Hence
+$Z^{\mathrm{per}}_N\ge e^{tsN^2}N_4^{(1-t)N^2}$ for $0\le t\le1$, and we take for $t$ the density of the plaquettes
+in $\tau^\xi$. There are four kinds of patterns (\cref{fig:patterns}).
+
+(i) One plaquette of the block has $\tau=1$ ($4$ patterns). Then $\tau^\xi$ consists of $N^2/4$ separate squares and
+$Z_\xi=\bigl(e^{s}\sum_\chi r_\chi^8/f_\chi\bigr)^{N^2/4}$. Since
+$\sum_\chi r_\chi^8/f_\chi=\sum_\chi f_\chi(r_\chi^4/f_\chi)^2\le D^2N_4^2$,
+\[
+b_\xi\le(D^2N_4^2)^{1/4}N_4^{-3/4}=(D^2/N_4)^{1/4}\le D/\Delta=q_0^{-1/2}.
+\]
+
+(ii) Two adjacent plaquettes ($4$ patterns). Now $\tau^\xi$ consists of $N/2$ strips of width one which wind around
+the torus, each with $2N$ vertices, $3N$ edges and $N$ plaquettes. A strip has the factor
+$e^{sN}\sum_\chi r_\chi^{2N}\le e^{sN}|\mathcal I|\Delta^{2N}$, whence
+$b_\xi\le|\mathcal I|^{1/(2N)}\Delta N_4^{-1/2}\le|\mathcal I|^{1/(2N)}q_0^{-1/2}$.
+
+(iii) Two opposite plaquettes ($2$ patterns). This is the chessboard: $E(\tau^\xi)$ contains all edges and
+$Z_\xi=e^{sN^2/2}\sum_\chi f_\chi^{N^2/2}$, whence $b_\xi\le|\mathcal I|^{1/N^2}DN_4^{-1/2}\le
+|\mathcal I|^{1/N^2}q_0^{-1}$.
+
+(iv) Three plaquettes ($4$ patterns). Again $E(\tau^\xi)$ contains all edges, and
+$Z_\xi=e^{3sN^2/4}\sum_\chi f_\chi^{N^2/4}$, whence $b_\xi\le|\mathcal I|^{1/N^2}D^{1/2}N_4^{-1/4}\le
+|\mathcal I|^{1/N^2}q_0^{-1/2}$.
+
+Altogether $b\le|\mathcal I|^{1/(2N)}\bigl(12q_0^{-1/2}+2q_0^{-1}\bigr)$. For $q_0\ge5300$ the bracket is below
+$0.1653$, so that $b\le1/6$ for all large $N$, whatever $s$ is.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_patterns}
+\caption{The four kinds of bad patterns and their periodic extensions $\tau^\xi$; the plaquettes with $\tau=1$ are
+shaded and the block of four around one vertex is framed. In each extension every vertex is bad.}\label{fig:patterns}
+\end{figure}
+
+Let $p,p'$ be plaquettes and suppose that $\tau_p\ne\tau_{p'}$. \phantomsection\label{n:59}Let $P$ be the set of plaquettes which are reached
+from $p$ through shared edges without changing the value of $\tau$, and $P'$ the component of the complement of $P$
+which contains $p'$. An edge of the boundary of $P'$ separates two values of $\tau$, so both its ends are bad. This
+boundary is a union of simple cycles without common edges. If one of them has length at least $N$, then there is a
+self-avoiding path of $N$ bad vertices; there are at most $N^23^N$ paths of $N$ vertices. Otherwise all of them are
+contractible, and one of them has exactly one of $p,p'$ inside, since $P'$ is, up to the whole torus, the sum modulo
+two of the discs which they bound. At most $(L/2)3^{L-1}$ cycles of length $L$ have a given plaquette inside, and
+$L$ is even and at least $4$. By \eqref{eq:chess},
+\begin{equation}\label{eq:peierls}
+\mathbb P_N(\tau_p\ne\tau_{p'})\le2\sum_{k\ge2}k\,3^{2k-1}6^{-2k}+N^22^{-N}=\frac7{54}+N^22^{-N}.
+\end{equation}
+
+\phantomsection\label{n:60}Let $t_N=N^{-2}\sum_p\tau_p$. Averaging \eqref{eq:peierls} over all ordered pairs $(p,p')$ gives
+$\mathbb E_N\,2t_N(1-t_N)\le7/54+N^22^{-N}$. The functions $p_N(s)=N^{-2}\ln Z^{\mathrm{per}}_N(s)$ are
+convex, their derivative is $\mathbb E_Nt_N$, and by \cref{lem:per} they converge to a convex function $p$.
+Let $p$ be differentiable at $s$. Then $t_N$ converges to $p'(s)$ in probability, because
+$N^{-2}\ln\mathbb E_Ne^{\lambda N^2t_N}=p_N(s+\lambda)-p_N(s)$ tends to
+$p(s+\lambda)-p(s)=\lambda p'(s)+o(\lambda)$. Consequently $2p'(s)(1-p'(s))\le7/54$, that is $p'(s)<0.07$ or
+$p'(s)>0.93$. On the other hand $\ln Z_\ell(s)$ is at least $(\ell+1)^2\ln N_4$, at least $s\ell^2$, because
+$\Tr B_T\ge1$ when $T$ is the whole square, and at most $(\ell+1)^2\ln N_4+\ell^2\ln(1+e^s)$. Hence
+$\max(s,\ln N_4)\le p(s)\le\ln N_4+\ln(1+e^s)$, so that $p'(s)$ tends to $0$ as $s\to-\infty$ and to $1$ as
+$s\to\infty$. Therefore there is $s_*$ at which the left derivative of $p$ is at most $0.07$ and the right
+derivative at least $0.93$.
+
+Let $\beta_*=\ln(1+e^{s_*})$, \phantomsection\label{n:61}and let $\bar\omega_{\ell,\beta}$ be the average of the translates of
+$\omega_{\ell,\beta}$ by the vectors which keep the origin at distance at least $\sqrt\ell$ from the boundary of the
+square. If $\beta_\ell\to\beta_*$, the limit points of $\bar\omega_{\ell,\beta_\ell}$ are translation invariant
+$\beta_*$-KMS states, because a local observable lies deep inside all the translated squares when $\ell$ is large.
+By \eqref{eq:BpT}, $\bar\omega_{\ell,\beta}(B_p)$ is $e^\beta/(e^\beta-1)$ times
+$\ell^{-2}\partial_s\ln Z_\ell(s)+o(1)$. By convexity one can choose $\beta_\ell$ increasing to $\beta_*$ so that
+these derivatives are in the limit at most the left derivative of $p$ at $s_*$, or decreasing to $\beta_*$ so that
+they are at least the right one. This gives $\omega_-$ and $\omega_+$. The free energy per plaquette,
+$-\beta^{-1}(p(s)-\beta)$, is not differentiable at $\beta_*$.
+\end{proof}
+
+\subsection*{Examples}
+
+For $\mathcal C=SU(2)_k$ the simple objects are $a=0,\dots,k$, with
+$d_a=\sin\frac{(a+1)\pi}{k+2}/\sin\frac{\pi}{k+2}$. This gives $q_0=\frac2{k+2}\cot^2\frac\pi{2(k+2)}$, which
+increases with $k$, grows like $8k/\pi^2$ and is at least $5300$ from $k=6537$ on. For the representations of the
+symmetric group $S_n$ the number $\Delta$ is the number $I_n$ of elements $g\in S_n$ with $g^2=1$, since all
+irreducible representations are real \cite[Chapter~4]{Isa76}, and $D^2=n!$. From $I_{n+1}=I_n+nI_{n-1}$ one finds by
+induction $c_n\le I_{n+1}/I_n\le c_{n+1}$, where $c_n=\frac12+\sqrt{n+\frac14}\ge\sqrt{n+1}$. So $q_0=I_n^2/n!$
+increases with $n$; it exceeds $5300$ from $n=39$ on. Finally $q_0$ is multiplicative for products of categories,
+and $q_0>1$ unless $\mathcal C$ has a single simple object. For the Fibonacci category $q_0=1.894\dots$, and
+fourteen copies give $q_0>5300$. \Cref{fig:qzero} shows $q_0$ for the two families.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_q0}
+\caption{The number $q_0=(\sum_ad_a)^2/\sum_ad_a^2$ for $SU(2)_k$ and for the representations of $S_n$. \Cref{thm:fusion}
+applies above the dashed line $5300$. The dotted line is the value $3+2\sqrt2$ above which the Ising model of the
+single character $\chi=d$ has a transition.}\label{fig:qzero}
+\end{figure}
+
+
+The term $\chi=d$ of $\Theta$ alone is the weight of the Ising model of \cref{thm:main} with coupling
+$\frac14\ln q_0$ and field $\frac12\ln\bigl((e^\beta-1)/(D^2q_0^2)\bigr)$. When the fusion ring is not commutative,
+the numbers of marked points on the single holes enter the count of \cref{lem:dim}; for groups this case is covered
+by \cref{thm:phase}.
+
+\section{Open problems}\label{sec:open}
+
+\begin{question}
+For which unitary fusion categories does the model with plaquette terms alone have a thermal transition?
+\Cref{thm:fusion} asks for $q_0\ge5300$, while the term $\chi=d$ of the classical model of \cref{sec:fusion} by
+itself would have a transition as soon as $q_0>3+2\sqrt2$. The Fibonacci category, $q_0=1.894\ldots$, and the
+representations of $S_3$, $q_0=8/3$, lie below that value. Do they have only one thermal state at every temperature?
+The proof bounds each of the fourteen patterns by a power of $q_0$ and uses nothing about the characters other than
+$\chi=d$; its Peierls sum \eqref{eq:peierls} needs $12q_0^{-1/2}+2q_0^{-1}<\frac16$, which these categories are far from.
+\end{question}
+
+\begin{question}
+Does the first-order line persist if a small non-commuting local term is added to \eqref{eq:H}? The expansion
+\eqref{eq:TF} uses that all terms commute. The known stability theorems for quantum perturbations
+\cite{BKU96} start from a classical Hamiltonian, diagonal in a product basis, which \eqref{eq:H} is not.
+\end{question}
+
+\begin{question}
+For $K\ge1$ the equilibrium state is unique at every temperature. Has the Davies generator, or another local
+Lindbladian with these equilibrium states, a spectral gap bounded below uniformly in the size? For the quantum double
+models this is known \cite{LPP23}. The proof of \cref{thm:main} sums over the edge labels at fixed $T$; it gives no
+comparison between a local generator, which moves edge labels and string nets together, and a dynamics of the Ising
+spins.
+\end{question}
+
+\begin{question}
+Which equilibrium states have the corresponding models in three space dimensions? There the loops of the plaquettes
+do not act freely, since the plaquettes bounding a cube can be moved together, so \cref{lem:free} fails and the
+weight of $T$ involves its topology.
+\end{question}
+
+\section*{Code and data availability}
+The programs which check the counting of \cref{sec:kms} for $S_3$ and $\ZZ_4$ and, for the Fibonacci category,
+\cref{lem:dim,lem:rp}, and which draw ten of the figures and compute the numbers in them, with their random seeds,
+are with the source files and the compiled paper at \url{https://github.com/yspennstate/string-net-thermal-states}.
+Math Brain, a shared research memory, is at \url{https://github.com/yspennstate/math-brain-public}, and
+the Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude
+(Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent
+memory in which agents record claims, proofs, failed attempts and methods, described
+in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems.  Claude Sonnet 5.6 (Anthropic) produced the statements, proofs, numerical values, programs, figures and text of this paper under the author's direction. Separate sessions of Claude Sonnet 5.5 and Claude Sonnet 5.6 checked the proofs. The Hamiltonian is Levin and Wen's \cite{LW05}, in the form of Bols and Kj{\ae}r
+\cite{BK25} and of Jones, Naaijkens, Penneys and Wallick \cite{JNPW23}; the results used on the Ising model are those
+of Onsager, Yang, Lee and Yang, Lebowitz and Martin-L\"of, Aizenman and Higuchi, and for random strengths of
+Aizenman and Wehr and of Aizenman, Greenblatt and Lebowitz, and the sampling algorithm is that of
+Jerrum and Sinclair and of Randall and Wilson. For other fusion categories the string nets are described by the
+theorems of Kirillov and of Balsam and Kirillov, and the method for the transition is that of Koteck\'y and Shlosman,
+with the chessboard estimate as presented by Biskup. The statements presented as new are
+\cref{thm:main,thm:phase,thm:fusion,cor:disorder,cor:prepare}. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem[Aiz80]{Aiz80} M.~Aizenman, Translation invariance and instability of phase coexistence in the two
+dimensional Ising system, \emph{Comm.~Math.~Phys.} \textbf{73} (1980), 83--94.
+\url{https://doi.org/10.1007/BF01942696}
+\bibitem[AGL12]{AGL12} M.~Aizenman, R.~L.~Greenblatt and J.~L.~Lebowitz, Proof of rounding by quenched disorder of
+first order transitions in low-dimensional quantum systems, \emph{J.~Math.\ Phys.} \textbf{53} (2012), 023301,
+arXiv:1104.3515. \url{https://doi.org/10.1063/1.3679069}
+
+\bibitem[AW90]{AW90} M.~Aizenman and J.~Wehr, Rounding effects of quenched randomness on first-order phase
+transitions, \emph{Comm.\ Math.\ Phys.} \textbf{130} (1990), 489--528. \url{https://doi.org/10.1007/BF02096933}
+
+\bibitem[AFH07]{AFH07} R.~Alicki, M.~Fannes and M.~Horodecki, A statistical mechanics view on Kitaev's proposal for
+quantum memories, \emph{J.~Phys.~A} \textbf{40} (2007), 6451--6467. \url{https://doi.org/10.1088/1751-8113/40/24/012}
+\bibitem[BalK10]{BalK10} A.~Kirillov Jr.\ and B.~Balsam, Turaev--Viro invariants as an extended TQFT, 2010,
+arXiv:1004.1533.
+\bibitem[Bis09]{Bis09} M.~Biskup, Reflection positivity and phase transitions in lattice spin models, in
+\emph{Methods of Contemporary Mathematical Statistical Physics}, Lecture Notes in Math.~1970, Springer, 2009,
+1--86, arXiv:math-ph/0610025. \url{https://doi.org/10.1007/978-3-540-92796-9_1}
+\bibitem[BK25]{BK25} A.~Bols and B.~Kj{\ae}r, Sector theory of Levin--Wen models I: classification of anyon
+sectors, \emph{Comm.~Math.~Phys.} \textbf{408} (2026), article 10, arXiv:2511.21521; statement numbers are those of
+version 3 on arXiv. \url{https://doi.org/10.1007/s00220-026-05774-3}
+\bibitem[BKU96]{BKU96} C.~Borgs, R.~Koteck\'y and D.~Ueltschi, Low temperature phase diagrams for quantum
+perturbations of classical spin systems, \emph{Comm.~Math.~Phys.} \textbf{181} (1996), 409--446.
+\url{https://doi.org/10.1007/BF02101010}
+\bibitem[BHV06]{BHV06} S.~Bravyi, M.~B.~Hastings and F.~Verstraete, Lieb--Robinson bounds and the generation of
+correlations and topological quantum order, \emph{Phys.~Rev.~Lett.} \textbf{97} (2006), 050401.
+\url{https://doi.org/10.1103/PhysRevLett.97.050401}
+\bibitem[BR97]{BR97} O.~Bratteli and D.~W.~Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 2},
+2nd ed., Springer, 1997.
+\bibitem[BS11]{BS11} F.~J.~Burnell and S.~H.~Simon, A Wilson line picture of the Levin--Wen partition functions,
+\emph{New J.~Phys.} \textbf{13} (2011), 065001. \url{https://doi.org/10.1088/1367-2630/13/6/065001}
+\bibitem[DPR90]{DPR90} R.~Dijkgraaf, V.~Pasquier and P.~Roche, Quasi Hopf algebras, group cohomology and orbifold
+models, \emph{Nuclear Phys.~B Proc.~Suppl.} \textbf{18} (1991), 60--72.
+\url{https://doi.org/10.1016/0920-5632(91)90123-V}
+\bibitem[DW90]{DW90} R.~Dijkgraaf and E.~Witten, Topological gauge theories and group cohomology,
+\emph{Comm.~Math.~Phys.} \textbf{129} (1990), 393--429. \url{https://doi.org/10.1007/BF02096988}
+\bibitem[DLLLZ26]{DLLLZ26} Z.~Ding, Z.~Landau, B.~Li, L.~Lin and R.~Zhang, Polynomial-time preparation of
+low-temperature Gibbs states for two-dimensional toric code, \emph{J.~Math.~Phys.} \textbf{67} (2026), 052201,
+arXiv:2410.01206. \url{https://doi.org/10.1063/5.0302877}
+\bibitem[FV17]{FV17} S.~Friedli and Y.~Velenik, \emph{Statistical Mechanics of Lattice Systems: a Concrete
+Mathematical Introduction}, Cambridge University Press, 2017. \url{https://doi.org/10.1017/9781316882603}
+\bibitem[GJ18]{GJ18} H.~Guo and M.~Jerrum, Random cluster dynamics for the Ising model is rapidly mixing,
+\emph{Ann.~Appl.~Probab.} \textbf{28} (2018), 1292--1313. \url{https://doi.org/10.1214/17-AAP1335}
+\bibitem[Has11]{Has11} M.~B.~Hastings, Topological order at nonzero temperature, \emph{Phys.~Rev.~Lett.}
+\textbf{107} (2011), 210501. \url{https://doi.org/10.1103/PhysRevLett.107.210501}
+\bibitem[Hig81]{Hig81} Y.~Higuchi, On the absence of non-translation invariant Gibbs states for the two-dimensional
+Ising model, in \emph{Random Fields} (Esztergom, 1979), Colloq.~Math.~Soc.~J\'anos Bolyai~27, North-Holland, 1981,
+517--534.
+\bibitem[HWW13]{HWW13} Y.~Hu, Y.~Wan and Y.-S.~Wu, Twisted quantum double model of topological phases in two
+dimensions, \emph{Phys.~Rev.~B} \textbf{87} (2013), 125114. \url{https://doi.org/10.1103/PhysRevB.87.125114}
+\bibitem[HJ26]{HJ26} Y.~Hwang and J.~Jiang, Gibbs state preparation for commuting Hamiltonian: mapping to classical
+Gibbs sampling, \emph{Quantum} \textbf{10} (2026), 2209, arXiv:2410.04909. \url{https://doi.org/10.22331/q-2026-09-18-2209}
+\bibitem[Isa76]{Isa76} I.~M.~Isaacs, \emph{Character Theory of Finite Groups}, Academic Press, 1976.
+\bibitem[JS93]{JS93} M.~Jerrum and A.~Sinclair, Polynomial-time approximation algorithms for the Ising model,
+\emph{SIAM J.~Comput.} \textbf{22} (1993), 1087--1116. \url{https://doi.org/10.1137/0222066}
+\bibitem[JNPW23]{JNPW23} C.~Jones, P.~Naaijkens, D.~Penneys and D.~Wallick, Local topological order and boundary
+algebras, \emph{Forum Math.~Sigma} \textbf{13} (2025), e135, arXiv:2307.12552. \url{https://doi.org/10.1017/fms.2025.16}
+\bibitem[Kir11]{Kir11} A.~Kirillov Jr., String-net model of Turaev--Viro invariants, 2011, arXiv:1106.6033.
+\bibitem[Kit03]{Kit03} A.~Yu.~Kitaev, Fault-tolerant quantum computation by anyons, \emph{Ann.~Physics}
+\textbf{303} (2003), 2--30. \url{https://doi.org/10.1016/S0003-4916(02)00018-0}
+\bibitem[Kja26]{Kja26} B.~B.~Kj{\ae}r, \emph{Mathematics of Topological Order: Superselection Sector Theory of
+Levin--Wen Models}, PhD thesis, University of Copenhagen, 2026.
+\bibitem[KS82]{KS82} R.~Koteck\'y and S.~B.~Shlosman, First-order phase transitions in large entropy lattice models,
+\emph{Comm.~Math.~Phys.} \textbf{83} (1982), 493--515. \url{https://doi.org/10.1007/BF01208713}
+\bibitem[LML72]{LML72} J.~L.~Lebowitz and A.~Martin-L\"of, On the uniqueness of the equilibrium state for Ising
+spin systems, \emph{Comm.~Math.~Phys.} \textbf{25} (1972), 276--282. \url{https://doi.org/10.1007/BF01877686}
+\bibitem[LY52]{LY52} T.~D.~Lee and C.~N.~Yang, Statistical theory of equations of state and phase transitions. II.
+Lattice gas and Ising model, \emph{Phys.~Rev.} \textbf{87} (1952), 410--419.
+\url{https://doi.org/10.1103/PhysRev.87.410}
+\bibitem[LW05]{LW05} M.~A.~Levin and X.-G.~Wen, String-net condensation: a physical mechanism for topological
+phases, \emph{Phys.~Rev.~B} \textbf{71} (2005), 045110. \url{https://doi.org/10.1103/PhysRevB.71.045110}
+\bibitem[LPP23]{LPP23} A.~Lucia, D.~P\'erez-Garc\'ia and A.~P\'erez-Hern\'andez, Thermalization in Kitaev's quantum
+double models via tensor network techniques, \emph{Forum Math.~Sigma} \textbf{11} (2023), e107.
+\url{https://doi.org/10.1017/fms.2023.98}
+\bibitem[MW73]{MW73} B.~M.~McCoy and T.~T.~Wu, \emph{The Two-Dimensional Ising Model}, Harvard University Press,
+1973. \url{https://doi.org/10.4159/harvard.9780674180758}
+\bibitem[Ons44]{Ons44} L.~Onsager, Crystal statistics. I. A two-dimensional model with an order-disorder
+transition, \emph{Phys.~Rev.} \textbf{65} (1944), 117--149. \url{https://doi.org/10.1103/PhysRev.65.117}
+\bibitem[PP26]{PP26} D.~Polo Ojito and E.~Prodan, The full set of KMS-states for abelian Kitaev models,
+2026. \url{https://arxiv.org/abs/2603.27436}
+\bibitem[RW99]{RW99} D.~Randall and D.~Wilson, Sampling spin configurations of an Ising system, in
+\emph{Proc.~10th ACM-SIAM Symposium on Discrete Algorithms (SODA)}, 1999, 959--960.
+\bibitem[RDSV26]{RDSV26} A.~Ritz-Zwilling, B.~Dou\c{c}ot, S.~H.~Simon, J.~Vidal and J.-N.~Fuchs, Partition function of the
+Kitaev quantum double model, \emph{Phys.~Rev.~B} \textbf{113} (2026), 165106.
+\url{https://doi.org/10.1103/vqlz-4rtz}
+\bibitem[RFSV24]{RFSV24} A.~Ritz-Zwilling, J.-N.~Fuchs, S.~H.~Simon and J.~Vidal, Finite-temperature properties of
+string-net models, \emph{Phys.~Rev.~B} \textbf{110} (2024), 155147.
+\url{https://doi.org/10.1103/PhysRevB.110.155147}
+\bibitem[SRF25]{SRF25} A.~Soares, A.~Ritz-Zwilling and J.-N.~Fuchs, Extended string-net model with all anyons at
+finite temperature, \emph{Phys.~Rev.~B} \textbf{111} (2025), 235405.
+\url{https://doi.org/10.1103/physrevb.111.235405}
+\bibitem[Vid22]{Vid22} J.~Vidal, Partition function of the Levin--Wen model, \emph{Phys.~Rev.~B} \textbf{105} (2022),
+L041110. \url{https://doi.org/10.1103/PhysRevB.105.L041110}
+\bibitem[Yan52]{Yan52} C.~N.~Yang, The spontaneous magnetization of a two-dimensional Ising model, \emph{Phys.~Rev.}
+\textbf{85} (1952), 808--816. \url{https://doi.org/10.1103/PhysRev.85.808}
+\bibitem[MB1]{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\bibitem[SW87]{SW87} R.~H. Swendsen and J.-S. Wang, Nonuniversal critical dynamics in Monte Carlo simulations,
+\emph{Phys.\ Rev.\ Lett.} \textbf{58} (1987), 86--88. \url{https://doi.org/10.1103/PhysRevLett.58.86}
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+The third column lists the sections in which a symbol is used, the last one the page where it is defined.
+Letters which are used in one proof only are introduced there.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}l@{}}
+\toprule
+symbol & meaning & used in sections & defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$p$, $e$, $v$ & a plaquette, an edge and a vertex of the lattice & \ref{sec:intro}, \ref{sec:model}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare}, \ref{sec:measure}, \ref{sec:fusion} & \hyperref[n:1]{p.~\pageref*{n:1}}\\
+$x$, $y$ & local observables & \ref{sec:model}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:prepare}, \ref{sec:fusion} & \hyperref[n:2]{p.~\pageref*{n:2}}\\
+$\cA$ & the algebra of quasi-local observables & \ref{sec:model}, \ref{sec:kms} & \hyperref[n:41]{p.~\pageref*{n:41}}\\
+$c$, $g$ & a labelling; an element of $G$, or one for each plaquette & \ref{sec:model}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:prepare}, \ref{sec:fusion} & \hyperref[n:3]{p.~\pageref*{n:3}}\\
+$G$, $n$ & the finite group and its order & \ref{sec:intro}, \ref{sec:model}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare}, \ref{sec:fusion} & \hyperref[n:4]{p.~\pageref*{n:4}}\\
+$\varphi$ & $3$-cocycle on $G$ & \ref{sec:intro}, \ref{sec:model} & \hyperref[n:4]{p.~\pageref*{n:4}}\\
+$K$, $\beta$, $H_K$ & edge weight, inverse temperature, Hamiltonian & \ref{sec:intro}, \ref{sec:model}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare}, \ref{sec:measure}, \ref{sec:fusion}, \ref{sec:open} & \hyperref[n:5]{p.~\pageref*{n:5}}\\
+$q$, $J$, $h$ & $1+(n-1)e^{-\beta K}$, Ising coupling and Ising field & \ref{sec:intro}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare}, \ref{sec:measure} & \hyperref[n:5]{p.~\pageref*{n:5}}\\
+$\sigma_p$, $\nu$, $T$ & Ising spin of a plaquette, Gibbs measure, set of plaquettes with spin $+1$ & \ref{sec:intro}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare}, \ref{sec:measure}, \ref{sec:fusion}, \ref{sec:open} & \hyperref[n:6]{p.~\pageref*{n:6}}\\
+$\omega_\nu$ & average of the states $\tau_T$ over $\nu$ & \ref{sec:intro}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare} & \hyperref[n:6]{p.~\pageref*{n:6}}\\
+$Q$ & finite set of plaquettes & \ref{sec:intro}, \ref{sec:kms} & \hyperref[n:7]{p.~\pageref*{n:7}}\\
+$K_*(n)$ & end of the line of transitions & \ref{sec:intro}, \ref{sec:phase}, \ref{sec:measure} & \hyperref[n:8]{p.~\pageref*{n:8}}\\
+$m$ & spontaneous magnetisation & \ref{sec:intro}, \ref{sec:phase}, \ref{sec:measure} & \hyperref[n:9]{p.~\pageref*{n:9}}\\
+$A_e$, $A_F$ & projection on the labellings with $e$, or every edge of $F$, closed & \ref{sec:intro}, \ref{sec:model}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare}, \ref{sec:measure}, \ref{sec:fusion} & \hyperref[n:10]{p.~\pageref*{n:10}}\\
+$U_p^g$ & loop operator of $g$ on the plaquette $p$ & \ref{sec:model}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:prepare} & \hyperref[n:11]{p.~\pageref*{n:11}}\\
+$B_p$ & plaquette projection & \ref{sec:intro}, \ref{sec:model}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:measure}, \ref{sec:fusion} & \hyperref[n:12]{p.~\pageref*{n:12}}\\
+$\omega$, $\alpha_t$ & a state or KMS state; the dynamics & \ref{sec:intro}, \ref{sec:model}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare}, \ref{sec:measure}, \ref{sec:fusion} & \hyperref[n:13]{p.~\pageref*{n:13}}\\
+$L$, $V$, $E$, $Z$ & plaquettes, vertices, edges and boundary edges of a square & \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare}, \ref{sec:fusion} & \hyperref[n:14]{p.~\pageref*{n:14}}\\
+$E(T)$ & set of edges of the plaquettes of $T$ & \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare}, \ref{sec:fusion} & \hyperref[n:15]{p.~\pageref*{n:15}}\\
+$X$, $E(X)$ & a set of vertices; the edges with both ends in it & \ref{sec:counting} & \hyperref[n:42]{p.~\pageref*{n:42}}\\
+$k_v$ & number of edges joining $v$ to vertices already labelled & \ref{sec:counting} & \hyperref[n:43]{p.~\pageref*{n:43}}\\
+$U^g$ & product of the loop operators $U_p^{g_p}$ over $p\in T$ & \ref{sec:counting}, \ref{sec:kms}, \ref{sec:prepare} & \hyperref[n:16]{p.~\pageref*{n:16}}\\
+$g_p$ & group element of the plaquette $p$, equal to $1$ outside $T$ & \ref{sec:counting}, \ref{sec:prepare} & \hyperref[n:44]{p.~\pageref*{n:44}}\\
+$n_p$ & occupation $(1+\sigma_p)/2$ of a plaquette & \ref{sec:counting} & \hyperref[n:45]{p.~\pageref*{n:45}}\\
+$B_T$, $W$, $b(T)$ & product of the $B_p$, weight of broken edges, number of adjacent pairs & \ref{sec:intro}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:prepare}, \ref{sec:fusion} & \hyperref[n:17]{p.~\pageref*{n:17}}\\
+$H_V$ & Hamiltonian of the square & \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare} & \hyperref[n:18]{p.~\pageref*{n:18}}\\
+$\lambda$ & the ratio $(e^\beta-1)/(nq^4)$ & \ref{sec:counting}, \ref{sec:prepare} & \hyperref[n:19]{p.~\pageref*{n:19}}\\
+$T_0$, $S_0$, $S$ & square holding an observable, the same one layer larger, plaquettes of $T$ touching $S_0$ & \ref{sec:counting}, \ref{sec:kms} & \hyperref[n:20]{p.~\pageref*{n:20}}\\
+$\tau_T$ & state in which the terms of $T$ are imposed & \ref{sec:intro}, \ref{sec:counting}, \ref{sec:kms}, \ref{sec:phase}, \ref{sec:prepare} & \hyperref[n:20]{p.~\pageref*{n:20}}\\
+$\mu$, $A_\mu$, $a(T)$ & broken boundary edges, their projection, edges of $T$ on $Z$ & \ref{sec:counting}, \ref{sec:kms}, \ref{sec:prepare} & \hyperref[n:21]{p.~\pageref*{n:21}}\\
+$M$, $c_S$ & a set of edges asked to be closed; a labelling of $S$ & \ref{sec:counting}, \ref{sec:kms} & \hyperref[n:46]{p.~\pageref*{n:46}}\\
+$G_\mu$, $\pi_\mu$ & Gibbs state of the square with boundary $\mu$, its Ising measure & \ref{sec:counting}, \ref{sec:kms}, \ref{sec:prepare} & \hyperref[n:22]{p.~\pageref*{n:22}}\\
+$\cT_\mu$, $\cB$ & boundary algebra, algebra blind to the exterior & \ref{sec:kms} & \hyperref[n:23]{p.~\pageref*{n:23}}\\
+$z$, $G_z$ & sector (minimal central projection of $\cB$), its Gibbs state & \ref{sec:kms} & \hyperref[n:24]{p.~\pageref*{n:24}}\\
+$w_\alpha$ & product of the labels along the arc $\alpha$ & \ref{sec:kms} & \hyperref[n:25]{p.~\pageref*{n:25}}\\
+$h$, $P_h$, $W_k$ & product of the outgoing boundary labels, its projection, winding diagram & \ref{sec:kms} & \hyperref[n:26]{p.~\pageref*{n:26}}\\
+$D_e$, $D_F$, $\gamma$ & edge projections and their weight in the expansion & \ref{sec:kms} & \hyperref[n:27]{p.~\pageref*{n:27}}\\
+$F$, $e_*$, $\kappa_z$ & constrained edges, a free edge, weight of a sector & \ref{sec:kms} & \hyperref[n:28]{p.~\pageref*{n:28}}\\
+$p_\mu$ & law of the pair $(T,F)$ & \ref{sec:kms} & \hyperref[n:29]{p.~\pageref*{n:29}}\\
+$\varepsilon_\ell$ & the small weight $(1-\delta)^{c\ell^2}$ of the bad pairs & \ref{sec:kms} & \hyperref[n:47]{p.~\pageref*{n:47}}\\
+$\Sigma_g$, $\Sigma_b$ & sums over the good and the bad pairs $(T,F)$ & \ref{sec:kms} & \hyperref[n:48]{p.~\pageref*{n:48}}\\
+$t_T$ & weight of a set $T$ in a boundary Gibbs state & \ref{sec:kms} & \hyperref[n:49]{p.~\pageref*{n:49}}\\
+$J_c$ & critical Ising coupling $\frac12\ln(1+\sqrt2)$ & \ref{sec:kms}, \ref{sec:phase} & \hyperref[n:30]{p.~\pageref*{n:30}}\\
+$\Delta u$, $f(\beta)$ & jump of the energy, log partition function per plaquette & \ref{sec:phase} & \hyperref[n:31]{p.~\pageref*{n:31}}\\
+$\zeta_p$, $H_\zeta$, $h_p$ & random strength of a plaquette term, Hamiltonian, Ising field at $p$ & \ref{sec:phase} & \hyperref[n:32]{p.~\pageref*{n:32}}\\
+$\rho_\ell$ & states of squares of side $\ell$ which converge to $\omega$ & \ref{sec:prepare} & \hyperref[n:33]{p.~\pageref*{n:33}}\\
+$\rho^-$, $\rho^+$ & Gibbs states of the square with open and closed boundary & \ref{sec:prepare} & \hyperref[n:50]{p.~\pageref*{n:50}}\\
+$\pi$, $\rho_T$ & the law of $T$ and the state for a given $T$ & \ref{sec:prepare} & \hyperref[n:51]{p.~\pageref*{n:51}}\\
+$\mathcal C$, $\mathcal I$, $d_a$ & fusion category, its simple objects and their dimensions & \ref{sec:intro}, \ref{sec:fusion} & \hyperref[n:34]{p.~\pageref*{n:34}}\\
+$R$ & the sum $\bigoplus_{a\in\mathcal I}a$ of the simple objects & \ref{sec:fusion} & \hyperref[n:35]{p.~\pageref*{n:35}}\\
+$\Delta$, $D^2$, $q_0$ & the sums $\sum_ad_a$ and $\sum_ad_a^2$, the ratio $\Delta^2/D^2$ & \ref{sec:intro}, \ref{sec:fusion}, \ref{sec:open} & \hyperref[n:36]{p.~\pageref*{n:36}}\\
+$\chi$, $f_\chi$, $r_\chi$ & character, $\sum_a|\chi(a)|^2$, $\chi(R)$ & \ref{sec:fusion}, \ref{sec:open} & \hyperref[n:36]{p.~\pageref*{n:36}}\\
+$N_4$ & dimension of the space of a vertex & \ref{sec:fusion} & \hyperref[n:37]{p.~\pageref*{n:37}}\\
+$k$ & number of half-edges left free & \ref{sec:fusion} & \hyperref[n:52]{p.~\pageref*{n:52}}\\
+$\mathcal Z$, $F$, $I$ & Drinfeld centre, forgetful functor and its adjoint & \ref{sec:fusion} & \hyperref[n:53]{p.~\pageref*{n:53}}\\
+$s$, $Z_\ell$ & $\ln(e^\beta-1)$, partition sum of the square of side $\ell$ & \ref{sec:fusion} & \hyperref[n:38]{p.~\pageref*{n:38}}\\
+$\tau$, $\sigma_v$, $\Theta$ & plaquette bits, characters at the vertices, weight on the torus & \ref{sec:fusion} & \hyperref[n:39]{p.~\pageref*{n:39}}\\
+$\deg v$ & number of edges of $E(\tau)$ at the vertex $v$ & \ref{sec:fusion} & \hyperref[n:54]{p.~\pageref*{n:54}}\\
+$\tau'$ & the bits $\tau$ with some plaquettes put to $0$ & \ref{sec:fusion} & \hyperref[n:55]{p.~\pageref*{n:55}}\\
+$\theta$ & reflection of the torus exchanging two columns & \ref{sec:fusion} & \hyperref[n:56]{p.~\pageref*{n:56}}\\
+$Z_\xi$, $b_\xi$ & partition sum of a periodic pattern; its weight per site & \ref{sec:fusion} & \hyperref[n:57]{p.~\pageref*{n:57}}\\
+$\Gamma$ & a set of vertices in the chessboard estimate & \ref{sec:fusion} & \hyperref[n:58]{p.~\pageref*{n:58}}\\
+$P$, $P'$ & plaquettes reached from $p$ with equal bits; a component outside & \ref{sec:fusion} & \hyperref[n:59]{p.~\pageref*{n:59}}\\
+$t_N$ & fraction of the plaquettes with $\tau_p=1$ & \ref{sec:fusion} & \hyperref[n:60]{p.~\pageref*{n:60}}\\
+$\bar\omega_{\ell,\beta}$ & average of translates of the state of a square & \ref{sec:fusion} & \hyperref[n:61]{p.~\pageref*{n:61}}\\
+$Z^{\mathrm{per}}_N$, $\mathbb P_N$ & partition sum and law on the torus of side $N$ & \ref{sec:fusion} & \hyperref[n:40]{p.~\pageref*{n:40}}\\
+\end{longtable}}
+
+\end{document}
